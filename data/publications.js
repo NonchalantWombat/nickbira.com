@@ -1,0 +1,183 @@
+/**
+ * Publications, Presentations & Awards Data
+ * -----------------------------------------
+ * To add a new publication or talk, append an object to `publications`.
+ * `type` can be: 'journal', 'thesis', 'conference', 'talk'
+ * To add a new honor, append an object to `awards`.
+ */
+window.SITE_DATA = window.SITE_DATA || {};
+
+window.SITE_DATA.publications = [
+  {
+    year: '2022',
+    type: 'journal',
+    venue: 'Frontiers in Materials (December 1st, 2022)',
+    title: 'A Low-Power Magnetorheological Fluid Clutch Utilizing Electropermanent Magnet Arrays',
+    accent: 'teal'
+  },
+  {
+    year: '2022',
+    type: 'thesis',
+    venue: 'Oregon State University (September 12th, 2022) – Thesis, Patent Pending',
+    title: 'Robotic Actuation and Control with Programmable, Field-Activated Material Systems',
+    accent: 'gold'
+  },
+  {
+    year: '2022',
+    type: 'journal',
+    venue: 'PLOS One (September 9th, 2022)',
+    title: 'An open-source, low-cost voluntary running activity tracking tool for in vivo rodent studies',
+    accent: 'teal'
+  },
+  {
+    year: '2022',
+    type: 'conference',
+    venue: 'ICRA Conference (May 2022)',
+    description: 'Presented on ongoing research with a MRF clutch utilizing electropermanent magnet arrays',
+    accent: 'blue'
+  },
+  {
+    year: '2022',
+    type: 'journal',
+    venue: 'Smart Materials and Structures (March 7th, 2022)',
+    title: 'Tuning the Grasping Strength of Soft Actuators with Magnetic Elastomer Fingertips',
+    accent: 'teal'
+  },
+  {
+    year: '2020',
+    type: 'journal',
+    venue: 'Frontiers in Robotics and AI (October 23rd, 2020)',
+    title: 'A Review of Magnetic Elastomers and Their Role in Soft Robotics',
+    accent: 'teal'
+  },
+  {
+    year: '2020',
+    type: 'conference',
+    venue: 'ICRA 2020 (August 2020)',
+    title: 'Open-Source 3D-Printed Electroactive Hydraulic Valves for Soft Robotic Applications',
+    accent: 'blue'
+  },
+  {
+    year: '2018',
+    type: 'conference',
+    venue: 'RoboSoft 2018 in Livorno, Italy (April 24 – May 1, 2018)',
+    title: 'Applied ultrasound imaging to enhance prosthetic device fabrication methods',
+    accent: 'blue'
+  },
+  {
+    year: '2016',
+    type: 'talk',
+    venue: 'MIT Amgen Scholars Presentation in Cambridge, MA (Summer 2016)',
+    description: 'Presented on exoskeleton gait perturbations',
+    accent: 'blue'
+  },
+  {
+    year: '2016',
+    type: 'talk',
+    venue: 'Power Up to the Summit 2016 in Saint Louis, MO',
+    description: 'Demonstrated assistive technology applications',
+    accent: 'blue'
+  },
+  {
+    year: '2016–17',
+    type: 'talk',
+    venue: 'Fellowships Ambassador (Fall 2016 – Winter 2017)',
+    description: 'Advised on personal essays and applications',
+    accent: 'muted'
+  },
+  {
+    year: '2014–16',
+    type: 'talk',
+    venue: 'Local Physical Therapists and Medical Professionals in Columbia, MO',
+    description: '3D printing applications in therapy (2014–2016)',
+    accent: 'muted'
+  },
+  {
+    year: '2015',
+    type: 'journal',
+    venue: 'SciXchange Magazine (2015)',
+    description: 'Published educational science articles and videos',
+    accent: 'teal'
+  },
+  {
+    year: '2015',
+    type: 'conference',
+    venue: 'BMES Midwest Conference at University of Akron (2015)',
+    description: 'Presented OSU research on soft sensors and robotics',
+    accent: 'blue'
+  },
+  {
+    year: '2016',
+    type: 'talk',
+    venue: 'Undergrad Research Symposium at University of Missouri (2016)',
+    description: 'Presented rodent research and 3D scanning projects',
+    accent: 'blue'
+  },
+  {
+    year: '2016',
+    type: 'talk',
+    venue: 'Beyond the Columns Presentation (2016)',
+    description: 'Showcased OSU soft robotics research',
+    accent: 'blue'
+  },
+  {
+    year: '2015',
+    type: 'talk',
+    venue: 'Health Research Symposium at University of Missouri (Spring 2015)',
+    description: 'Presented on rodent gait adaptation due to exercise',
+    accent: 'blue'
+  }
+];
+
+window.SITE_DATA.awards = [
+  {
+    date: 'Spring 2019',
+    text: 'National Science Foundation Graduate Research Fellow (NSF GRFP) Recipient – Spring 2019',
+    accent: 'teal'
+  },
+  {
+    date: 'Spring 2018',
+    text: 'Oregon Museum of Science and Industry Science Communication Fellow – Spring 2018',
+    accent: 'teal'
+  },
+  {
+    date: '2017 – 2018',
+    text: 'Provost\'s Fellow – Oregon State University, Academic School Year 2017-2018',
+    accent: 'blue'
+  },
+  {
+    date: 'May 2017',
+    text: 'University Honors (Summa Cum Laude, Departmental Honors, Honors College Honors) – University of Missouri, May 2017',
+    accent: 'gold'
+  },
+  {
+    date: '2017',
+    text: 'Senior Award for Academic Achievement – Mizzou Class of 2017',
+    accent: 'blue'
+  },
+  {
+    date: '2017',
+    text: 'Fulbright Alternate - Research Grant, Sweden, 2017',
+    accent: 'teal'
+  },
+  {
+    date: '2016',
+    text: 'Goldwater Honorable Mention Recipient - 2016',
+    accent: 'gold'
+  },
+  {
+    date: '2016',
+    text: '2016 Excellence in Undergraduate Research Award – Mizzou',
+    accent: 'blue'
+  },
+  {
+    date: '2016',
+    text: 'Amgen Scholar at MIT (2016)',
+    accent: 'teal'
+  },
+  {
+    date: '2016',
+    text: 'Mortar Board, University of Missouri (2016)',
+    accent: 'gold'
+  }
+];
