@@ -29,6 +29,10 @@ window.SITE_DATA.making = {
       {
         src: 'assets/art/blossom-mint-dice.webp',
         alt: 'Pink blossom swirled clear resin polyhedral dice set with mint numbering'
+      },
+      {
+        src: 'assets/art/SoftRobotics_Learning_Kits.webp',
+        alt: 'Soft robotics learning kits fabricated for education and prototyping'
       }
     ]
   },
