@@ -24,25 +24,6 @@ window.SITE_DATA.education = [
     ]
   },
   {
-    id: 'mizzou-bs',
-    labelType: 'Degree',
-    title: 'BS in Biological Engineering',
-    institution: 'University of Missouri',
-    location: 'Columbia, MO',
-    dateLabel: 'Graduation: May 14, 2017',
-    accent: 'gold',
-    logo: 'https://i.postimg.cc/g2GPK9M8/Picture1.png',
-    fallbackLogo: 'https://placehold.co/150x150/151f36/d8b36c?text=Mizzou+BS',
-    alt: 'University of Missouri BS',
-    details: [
-      { label: 'Minor', value: 'Computational Neuroscience' },
-      { label: 'Institution', value: 'University of Missouri, Columbia, MO' },
-      { label: 'Graduation', value: 'May 14, 2017' },
-      { label: 'Final GPA', value: '3.97', highlight: true },
-      { label: 'Honors', value: 'Summa Cum Laude', highlight: true, accent: 'gold' }
-    ]
-  },
-  {
     id: 'harvard-postdoc',
     labelType: 'Appointment',
     title: 'Post-Doctoral Research Fellow',
@@ -61,6 +42,25 @@ window.SITE_DATA.education = [
         value: 'Soft robotics systems, educational toolkits, and co-teaching rapid hardware product development to Harvard MBA students',
         bold: true
       }
+    ]
+  },
+  {
+    id: 'mizzou-bs',
+    labelType: 'Degree',
+    title: 'BS in Biological Engineering',
+    institution: 'University of Missouri',
+    location: 'Columbia, MO',
+    dateLabel: 'Graduation: May 14, 2017',
+    accent: 'gold',
+    logo: 'https://i.postimg.cc/g2GPK9M8/Picture1.png',
+    fallbackLogo: 'https://placehold.co/150x150/151f36/d8b36c?text=Mizzou+BS',
+    alt: 'University of Missouri BS',
+    details: [
+      { label: 'Minor', value: 'Computational Neuroscience' },
+      { label: 'Institution', value: 'University of Missouri, Columbia, MO' },
+      { label: 'Graduation', value: 'May 14, 2017' },
+      { label: 'Final GPA', value: '3.97', highlight: true },
+      { label: 'Honors', value: 'Summa Cum Laude', highlight: true, accent: 'gold' }
     ]
   },
   {

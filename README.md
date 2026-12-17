@@ -28,6 +28,17 @@ nickbira.com/
 
 Because all content lives in `data/*.js`, you never need to touch HTML or CSS to update your CV. Section counts (e.g. publications, awards, R&D deliverables, Instagram posts) recalculate automatically.
 
+### Add Photos to "Manufacturing as Art and Sculpture"
+1. Drop your image file (`.webp`, `.jpg`, or `.png`) into `assets/art/`.
+2. Open `data/making.js` and add an entry to `artGallery.photos`:
+```js
+{
+  src: 'assets/art/my-new-piece.webp',
+  alt: 'Short description of the piece',
+  caption: 'Optional caption' // omit if you want no caption
+}
+```
+
 ### Add an Instagram Post
 Open `data/making.js` and add the post shortcode (the ID after `/p/` in the Instagram URL) to `channels.makes.posts` or `channels.bakes.posts`:
 ```js

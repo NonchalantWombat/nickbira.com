@@ -8,6 +8,30 @@ window.SITE_DATA = window.SITE_DATA || {};
 
 window.SITE_DATA.making = {
   autoplayIntervalMs: 2500,
+  artGallery: {
+    key: 'art',
+    title: 'Manufacturing as Art and Sculpture',
+    tagline: 'Cast Resin, Mold Making & Sculptural Fabrication',
+    accent: 'blue',
+    photos: [
+      {
+        src: 'assets/art/stained-glass-dice.webp',
+        alt: 'Stained-glass black-framed translucent resin polyhedral dice set and skull coin'
+      },
+      {
+        src: 'assets/art/jade-smoke-dice.webp',
+        alt: 'Deep teal smoky jade resin polyhedral dice set and skull coin'
+      },
+      {
+        src: 'assets/art/amber-swirl-dice.webp',
+        alt: 'Warm amber swirled resin polyhedral dice set and skull coin'
+      },
+      {
+        src: 'assets/art/blossom-mint-dice.webp',
+        alt: 'Pink blossom swirled clear resin polyhedral dice set with mint numbering'
+      }
+    ]
+  },
   channels: {
     makes: {
       key: 'makes',

@@ -15,15 +15,18 @@
   const TABS = ['overview', 'experience', 'making', 'publications'];
   let activeTab = 'overview';
 
-  // Instagram Carousel State
+  // Carousel State (art, makes, bakes)
+  const CAROUSEL_COLS = ['art', 'makes', 'bakes'];
   let igDisplayMode = 'carousel'; // 'carousel' | 'grid'
-  const igColumnState = { makes: 0, bakes: 0 };
+  const igColumnState = { art: 0, makes: 0, bakes: 0 };
   let igAutoplayEnabled = true;
   let igHoverPaused = false;
-  let igNextColumnTurn = 'makes';
+  let igNextColIndex = 0;
   let igTickProgress = 0;
   const IG_TIMER_STEP_MS = 100;
   let igAutoplayIntervalId = null;
+  let igScriptState = 'idle'; // 'idle' | 'loading' | 'loaded' | 'blocked'
+  let igVerifyTimerId = null;
 
   // Publications Filter State
   let activePubType = 'all';
@@ -68,12 +71,17 @@
     if (tabKey === 'making') {
       renderAllIgColumns();
       updateTurnHighlightUI();
-      processInstagramEmbeds();
+      ensureInstagramEmbedsLoaded();
     }
   }
 
   function jumpToElement(tabKey, elementId, accordionBodyId, chevronId) {
     activateTab(tabKey, { scrollToTop: !elementId });
+
+    // Ensure parent Fleet Robotics R&D Domains wrapper opens when jumping to any domain
+    if (elementId && elementId.startsWith('fleet-sec-')) {
+      setAccordionState('fleet-domains-wrapper', 'fleet-domains-chevron', true);
+    }
 
     if (accordionBodyId) {
       setAccordionState(accordionBodyId, chevronId, true);
@@ -168,6 +176,10 @@
         }
       }
     });
+
+    if (q && visibleDomains > 0) {
+      setAccordionState('fleet-domains-wrapper', 'fleet-domains-chevron', true);
+    }
 
     const fleetBadge = document.getElementById('fleetFilterCount');
     if (fleetBadge) fleetBadge.textContent = `${visibleDomains} / ${domainCards.length}`;
@@ -391,6 +403,7 @@
     igDisplayMode = mode;
     const carouselBtn = document.getElementById('igModeCarouselBtn');
     const gridBtn = document.getElementById('igModeGridBtn');
+    const artToolbar = document.getElementById('artCarouselToolbar');
     const makesToolbar = document.getElementById('makesCarouselToolbar');
     const bakesToolbar = document.getElementById('bakesCarouselToolbar');
     const statusStrip = document.getElementById('igAutoplayStatusStrip');
@@ -406,6 +419,7 @@
         ? 'px-3 py-1 rounded-lg text-xs font-semibold badge-teal transition'
         : 'px-3 py-1 rounded-lg text-xs font-medium text-[var(--muted)] hover:text-[var(--text)] border border-transparent transition';
     }
+    if (artToolbar) artToolbar.classList.toggle('hidden', isGrid);
     if (makesToolbar) makesToolbar.classList.toggle('hidden', isGrid);
     if (bakesToolbar) bakesToolbar.classList.toggle('hidden', isGrid);
     if (statusStrip) statusStrip.classList.toggle('hidden', isGrid);
@@ -476,7 +490,12 @@
     const dotsBar = document.getElementById(`${colKey}DotsBar`);
     if (dotsBar) {
       dotsBar.innerHTML = '';
-      const activeDotClass = colKey === 'makes' ? 'bg-[var(--accent)]' : 'bg-[var(--accent-3)]';
+      const activeDotClass =
+        colKey === 'art'
+          ? 'bg-[var(--accent-2)]'
+          : colKey === 'makes'
+          ? 'bg-[var(--accent)]'
+          : 'bg-[var(--accent-3)]';
       slides.forEach((_, idx) => {
         const dot = document.createElement('button');
         dot.type = 'button';
@@ -492,8 +511,7 @@
   }
 
   function renderAllIgColumns() {
-    renderSingleIgColumn('makes');
-    renderSingleIgColumn('bakes');
+    CAROUSEL_COLS.forEach((colKey) => renderSingleIgColumn(colKey));
   }
 
   function toggleIgAutoplay() {
@@ -506,13 +524,13 @@
     const progressBar = document.getElementById('igAutoplayProgressBar');
 
     if (igAutoplayEnabled) {
-      if (btn) btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold badge-teal hover:opacity-90 transition inline-flex items-center gap-2';
+      if (btn) btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold badge-teal hover:opacity-90 transition inline-flex items-center gap-2';
       if (dot) dot.className = 'w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse';
-      if (label) label.textContent = 'Autoplay: ON (Alternating)';
+      if (label) label.textContent = 'Autoplay';
     } else {
-      if (btn) btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-[var(--muted)] border border-[var(--line)] hover:text-[var(--text)] transition inline-flex items-center gap-2';
+      if (btn) btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-[var(--muted)] border border-[var(--line)] hover:text-[var(--text)] transition inline-flex items-center gap-2';
       if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-400';
-      if (label) label.textContent = 'Autoplay: Paused';
+      if (label) label.textContent = 'Paused';
       if (progressBar) progressBar.style.width = '0%';
     }
 
@@ -535,31 +553,16 @@
   }
 
   function updateTurnHighlightUI() {
-    const nextIndicator = document.getElementById('igNextTurnIndicator');
-    const makesBadge = document.getElementById('makesTurnBadge');
-    const bakesBadge = document.getElementById('bakesTurnBadge');
-    const makesCard = document.getElementById('makesPanelCard');
-    const bakesCard = document.getElementById('bakesPanelCard');
-
-    if (!igAutoplayEnabled || igDisplayMode === 'grid') {
-      if (nextIndicator) nextIndicator.innerHTML = 'Autoplay paused — manual navigation active';
-      if (makesBadge) makesBadge.classList.add('hidden');
-      if (bakesBadge) bakesBadge.classList.add('hidden');
-      if (makesCard) makesCard.classList.remove('ig-panel-active-turn');
-      if (bakesCard) bakesCard.classList.remove('ig-panel-active-turn');
-      return;
-    }
-
-    const isMakes = igNextColumnTurn === 'makes';
-    if (nextIndicator) {
-      nextIndicator.innerHTML = isMakes
-        ? 'Next flip: <strong class="text-[var(--accent)]">@nick_makes_stuff</strong>'
-        : 'Next flip: <strong class="text-[var(--accent-3)]">@nick_bakes_stuff</strong>';
-    }
-    if (makesBadge) makesBadge.classList.toggle('hidden', !isMakes);
-    if (bakesBadge) bakesBadge.classList.toggle('hidden', isMakes);
-    if (makesCard) makesCard.classList.toggle('ig-panel-active-turn', isMakes);
-    if (bakesCard) bakesCard.classList.toggle('ig-panel-active-turn', !isMakes);
+    const activeCol = CAROUSEL_COLS[igNextColIndex];
+    CAROUSEL_COLS.forEach((colKey) => {
+      const card = document.getElementById(`${colKey}PanelCard`);
+      if (card) {
+        card.classList.toggle(
+          'ig-panel-active-turn',
+          igAutoplayEnabled && igDisplayMode === 'carousel' && colKey === activeCol
+        );
+      }
+    });
   }
 
   function startAlternatingAutoplayLoop() {
@@ -574,28 +577,94 @@
       }
 
       igTickProgress += (IG_TIMER_STEP_MS / intervalMs) * 100;
-      const progressBar = document.getElementById('igAutoplayProgressBar');
-      if (progressBar) {
-        progressBar.style.width = `${Math.min(100, igTickProgress)}%`;
-      }
-
       if (igTickProgress >= 100) {
         igTickProgress = 0;
-        stepIgColumn(igNextColumnTurn, 1, false);
-        igNextColumnTurn = igNextColumnTurn === 'makes' ? 'bakes' : 'makes';
+        const colKey = CAROUSEL_COLS[igNextColIndex];
+        stepIgColumn(colKey, 1, false);
+        igNextColIndex = (igNextColIndex + 1) % CAROUSEL_COLS.length;
         updateTurnHighlightUI();
       }
     }, IG_TIMER_STEP_MS);
   }
 
-  function processInstagramEmbeds() {
-    try {
-      if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === 'function') {
-        window.instgrm.Embeds.process();
+  function setIgBlockedNoticeVisible(show) {
+    const notice = document.getElementById('igBlockedNotice');
+    if (notice) notice.classList.toggle('hidden', !show);
+  }
+
+  function scheduleInstagramVerification() {
+    if (igVerifyTimerId) clearTimeout(igVerifyTimerId);
+    igVerifyTimerId = setTimeout(() => {
+      const makingView = document.getElementById('view-making');
+      if (!makingView || !makingView.classList.contains('active-view')) return;
+
+      const hasInstgrm = Boolean(window.instgrm && window.instgrm.Embeds);
+      const renderedIframes = makingView.querySelectorAll('iframe.instagram-media-rendered, iframe[src*="instagram.com"]').length;
+      if (!hasInstgrm || renderedIframes === 0) {
+        setIgBlockedNoticeVisible(true);
+      } else {
+        setIgBlockedNoticeVisible(false);
       }
-    } catch (_) {
-      // Ignore cross-origin iframe warnings when opened via file://
+    }, 3500);
+  }
+
+  function processInstagramEmbeds() {
+    const makingView = document.getElementById('view-making');
+    if (!makingView || !makingView.classList.contains('active-view')) return;
+
+    requestAnimationFrame(() => {
+      try {
+        if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === 'function') {
+          window.instgrm.Embeds.process();
+          scheduleInstagramVerification();
+        }
+      } catch (_) {
+        // Ignore cross-origin iframe warnings when opened via file://
+      }
+    });
+  }
+
+  function ensureInstagramEmbedsLoaded(forceRetry = false) {
+    if (forceRetry) {
+      const existing = document.getElementById('ig-embed-script');
+      if (existing) existing.remove();
+      igScriptState = 'idle';
+      setIgBlockedNoticeVisible(false);
     }
+
+    if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === 'function') {
+      igScriptState = 'loaded';
+      setIgBlockedNoticeVisible(false);
+      processInstagramEmbeds();
+      return;
+    }
+
+    if (igScriptState === 'loading') {
+      scheduleInstagramVerification();
+      return;
+    }
+
+    if (igScriptState === 'blocked' && !forceRetry) {
+      setIgBlockedNoticeVisible(true);
+      return;
+    }
+
+    igScriptState = 'loading';
+    const script = document.createElement('script');
+    script.id = 'ig-embed-script';
+    script.src = 'https://www.instagram.com/embed.js';
+    script.async = true;
+    script.onload = () => {
+      igScriptState = 'loaded';
+      setIgBlockedNoticeVisible(false);
+      processInstagramEmbeds();
+    };
+    script.onerror = () => {
+      igScriptState = 'blocked';
+      setIgBlockedNoticeVisible(true);
+    };
+    document.body.appendChild(script);
+    scheduleInstagramVerification();
   }
 
   /* ========================================================================= */
@@ -641,7 +710,7 @@
       btn.addEventListener('click', () => activateTab(btn.getAttribute('data-tab')));
     });
 
-    // Theme toggle & print
+    // Theme toggle
     const themeBtn = document.getElementById('themeToggleBtn');
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
@@ -649,9 +718,6 @@
         applyTheme(isCurrentlyLight ? 'dark' : 'light');
       });
     }
-
-    const printBtn = document.getElementById('printPdfBtn');
-    if (printBtn) printBtn.addEventListener('click', () => window.print());
 
     // Global Search Modal
     const openSearchBtn = document.getElementById('openSearchBtn');
@@ -708,6 +774,13 @@
       if (jumpDomainBtn) {
         const domainId = jumpDomainBtn.getAttribute('data-jump-domain');
         jumpToElement('experience', domainId, `${domainId}-body`, `${domainId}-chev`);
+        return;
+      }
+
+      const jumpRoleBtn = e.target.closest('[data-jump-role]');
+      if (jumpRoleBtn) {
+        const roleId = jumpRoleBtn.getAttribute('data-jump-role');
+        jumpToElement('experience', roleId, `${roleId}-body`, `${roleId}-chev`);
         return;
       }
 
@@ -781,6 +854,9 @@
     const igGridBtn = document.getElementById('igModeGridBtn');
     if (igGridBtn) igGridBtn.addEventListener('click', () => setInstagramViewMode('grid'));
 
+    const igRetryBtn = document.getElementById('igRetryEmbedsBtn');
+    if (igRetryBtn) igRetryBtn.addEventListener('click', () => ensureInstagramEmbedsLoaded(true));
+
     document.querySelectorAll('[data-ig-hover]').forEach((card) => {
       const colKey = card.getAttribute('data-ig-hover');
       card.addEventListener('mouseenter', () => setIgHoverPause(true, colKey));
@@ -814,6 +890,8 @@
     renderAllIgColumns();
     updateTurnHighlightUI();
     startAlternatingAutoplayLoop();
-    setTimeout(processInstagramEmbeds, 450);
+    if (activeTab === 'making') {
+      ensureInstagramEmbedsLoaded();
+    }
   });
 })();

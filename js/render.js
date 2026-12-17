@@ -77,8 +77,8 @@
           .join('');
 
         return `
-          <article id="edu-${edu.id}" class="sub-panel rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-6">
-            <div class="achievement-image-box rounded-2xl border border-[var(--line)] bg-white/5 p-3 flex items-center justify-center overflow-hidden">
+          <article id="edu-${edu.id}" class="sub-panel rounded-2xl p-4 flex items-start gap-4">
+            <div class="achievement-image-box rounded-xl border border-[var(--line)] bg-white/5 p-2 flex items-center justify-center overflow-hidden">
               <img
                 src="${edu.logo}"
                 onerror="this.onerror=null; this.src='${edu.fallbackLogo}';"
@@ -87,11 +87,12 @@
                 loading="lazy"
               />
             </div>
-            <div class="flex-1 text-center sm:text-left">
-              <h3 class="text-lg sm:text-xl font-semibold">
-                ${escapeHtml(edu.labelType)}: <strong class="font-extrabold ${accentTextClass(edu.accent)}">${escapeHtml(edu.title)}</strong>
+            <div class="flex-1 min-w-0 text-left">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">${escapeHtml(edu.labelType)}</div>
+              <h3 class="text-base sm:text-lg font-extrabold leading-snug ${accentTextClass(edu.accent)}">
+                ${escapeHtml(edu.title)}
               </h3>
-              <div class="text-sm sm:text-base text-[var(--text)] mt-2 space-y-0.5 leading-relaxed">
+              <div class="text-xs sm:text-sm text-[var(--text)] mt-1.5 space-y-0.5 leading-snug">
                 ${linesHtml}
               </div>
             </div>
@@ -211,8 +212,8 @@
           </button>
         </div>
 
-        <div id="education-body" class="accordion-content mt-6">
-          <div class="accordion-inner space-y-4">
+        <div id="education-body" class="accordion-content mt-5">
+          <div class="accordion-inner grid grid-cols-1 md:grid-cols-2 gap-3.5">
             ${educationHtml}
           </div>
         </div>
@@ -262,14 +263,17 @@
 
     const totalDeliverables = featuredRole.domains.reduce((sum, d) => sum + d.items.length, 0);
 
-    const railLinksHtml = featuredRole.domains
-      .map(
-        (d) => `
-        <button type="button" class="rail-link" data-jump-domain="${d.id}">
-          <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${accentBadgeClass(d.accent)}">${escapeHtml(d.code)}</span>
-          <span class="truncate">${escapeHtml(d.shortTitle)}</span>
-        </button>`
-      )
+    const railPriorRolesHtml = priorRoles
+      .map((role) => {
+        const parts = role.title.split(' — ');
+        const shortLabel = parts.length > 1 ? parts[0] : role.title;
+        const orgLabel = parts.length > 1 ? parts[1] : role.period;
+        return `
+        <button type="button" class="rail-link flex-col !items-start !gap-0.5 py-1.5" data-jump-role="${role.id}">
+          <span class="text-[11px] font-medium text-[var(--text)] leading-tight line-clamp-1 w-full">${escapeHtml(shortLabel)}</span>
+          <span class="font-mono text-[10px] text-[var(--muted)] leading-tight line-clamp-1 w-full">${escapeHtml(orgLabel)} • ${escapeHtml(role.period)}</span>
+        </button>`;
+      })
       .join('');
 
     const pillarsHtml = featuredRole.pillars
@@ -364,28 +368,21 @@
             </div>
 
             <div class="space-y-1">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)] px-1.5 mb-1">Current Role</div>
               <button type="button" class="rail-link font-semibold text-[var(--text)]" data-scroll-id="fleet-card-top">
                 <span class="w-2 h-2 rounded-full bg-[var(--accent)] shrink-0"></span>
-                <span>Fleet Robotics Overview</span>
-              </button>
-              <button type="button" class="rail-link" data-scroll-id="fleet-exec-card">
-                <span class="font-mono text-[10px] text-[var(--muted)]">★</span>
-                <span>Executive Summary</span>
+                <span class="truncate">Fleet Robotics</span>
               </button>
             </div>
 
             <div class="pt-2 border-t border-[var(--line)]">
-              <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)] px-1.5 mb-1.5">R&amp;D Domains (${featuredRole.domains.length})</div>
-              <div class="space-y-0.5">
-                ${railLinksHtml}
-              </div>
-            </div>
-
-            <div class="pt-2 border-t border-[var(--line)]">
-              <button type="button" class="rail-link font-semibold text-[var(--text)]" data-scroll-id="prior-roles-section">
+              <button type="button" class="rail-link font-semibold text-[var(--text)] mb-1" data-scroll-id="prior-roles-section">
                 <span class="w-2 h-2 rounded-full bg-[var(--accent-2)] shrink-0"></span>
                 <span>Prior Roles (${priorRoles.length})</span>
               </button>
+              <div class="space-y-0.5 max-h-[55vh] overflow-y-auto pr-1">
+                ${railPriorRolesHtml}
+              </div>
             </div>
           </div>
         </aside>
@@ -447,27 +444,40 @@
               </div>
             </div>
 
-            <!-- R&D Domain Controls -->
-            <div class="mt-7 mb-3 flex flex-wrap items-center justify-between gap-2 no-print">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted)]">Technical Deep-Dive Domains</span>
-                <span id="fleetFilterCount" class="font-mono text-[11px] px-2 py-0.5 rounded-full badge-muted">${featuredRole.domains.length} / ${featuredRole.domains.length}</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" data-expand-group="fleet-domains" class="px-3 py-1 rounded-lg text-xs font-medium border border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--accent)] transition">
-                  Expand All
+            <!-- Collapsible Technical Deep-Dive Domains Wrapper under Fleet Robotics -->
+            <div id="fleet-domains-section" class="sub-panel rounded-2xl p-5 mt-6">
+              <div class="flex flex-wrap items-center justify-between gap-4 cursor-pointer select-none" data-accordion-toggle="fleet-domains-wrapper" data-chevron="fleet-domains-chevron">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs uppercase tracking-wider text-[var(--accent-2)]">Technical Deep-Dive Domains</span>
+                    <span id="fleetFilterCount" class="font-mono text-[11px] px-2 py-0.5 rounded-full badge-teal">${featuredRole.domains.length} / ${featuredRole.domains.length}</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-bold mt-0.5">R&amp;D Domains &amp; Technical Deliverables (${totalDeliverables} Items)</h3>
+                </div>
+                <button type="button" aria-label="Toggle Fleet Robotics R&D Domains" class="p-1.5 rounded-xl border border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)] transition no-print">
+                  ${CHEVRON_ICON('fleet-domains-chevron', true)}
                 </button>
-                <button type="button" data-collapse-group="fleet-domains" class="px-3 py-1 rounded-lg text-xs font-medium border border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--accent)] transition">
-                  Collapse All
-                </button>
               </div>
-            </div>
 
-            <!-- 8 Collapsible Technical Deep-Dive Domains -->
-            <div id="fleetDomainsList" class="space-y-3.5">
-              ${domainsHtml}
+              <div id="fleet-domains-wrapper" class="accordion-content collapsed mt-4">
+                <div class="accordion-inner border-t border-[var(--line)] pt-4">
+                  <div class="mb-3.5 flex items-center justify-end gap-2 no-print">
+                    <button type="button" data-expand-group="fleet-domains" class="px-3 py-1 rounded-lg text-xs font-medium border border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--accent)] transition">
+                      Expand All Domains
+                    </button>
+                    <button type="button" data-collapse-group="fleet-domains" class="px-3 py-1 rounded-lg text-xs font-medium border border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--accent)] transition">
+                      Collapse All Domains
+                    </button>
+                  </div>
+
+                  <!-- 8 Collapsible Technical Deep-Dive Domains -->
+                  <div id="fleetDomainsList" class="space-y-3.5">
+                    ${domainsHtml}
+                  </div>
+                  <p id="fleetEmptyState" class="hidden text-sm text-[var(--muted)] text-center py-6">No Fleet Robotics domains match that filter.</p>
+                </div>
+              </div>
             </div>
-            <p id="fleetEmptyState" class="hidden text-sm text-[var(--muted)] text-center py-6">No Fleet Robotics domains match that filter.</p>
           </section>
 
           <!-- PRIOR WORK & LEADERSHIP EXPERIENCES -->
@@ -502,26 +512,21 @@
   /* VIEW 3: MAKING & COMMUNITY                                                */
   /* ========================================================================= */
   function buildIgSlidesHtml(channel) {
-    const total = channel.posts.length;
-    const totalStr = String(total).padStart(2, '0');
     const accentCls = accentTextClass(channel.accent);
 
     return channel.posts
       .map((postId, idx) => {
-        const numStr = String(idx + 1).padStart(2, '0');
         const permalink = `https://www.instagram.com/p/${postId}/`;
         return `
           <div class="ig-slide-card ${idx === 0 ? '' : 'ig-slide-hidden'}" data-ig-col="${channel.key}">
-            <div class="flex items-center justify-between text-xs text-[var(--muted)] mb-2 px-1">
-              <span class="font-mono ig-post-label">Post ${numStr} / ${totalStr} • ${escapeHtml(postId)}</span>
-              <a href="${permalink}" target="_blank" rel="noopener noreferrer" class="${accentCls} hover:underline font-medium">Open Post on Instagram</a>
-            </div>
             <div class="ig-embed-shell">
               <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="${permalink}" data-instgrm-version="14">
-                <div class="p-4 text-left">
-                  <p class="font-mono text-xs ${accentCls}">${escapeHtml(channel.handle)} • ${escapeHtml(channel.shortTagline)}</p>
-                  <p class="text-sm font-semibold mt-1">Instagram Post ${escapeHtml(postId)}</p>
-                  <a href="${permalink}" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs text-[var(--accent-2)] underline">View full post and caption on Instagram</a>
+                <div class="p-5 text-left space-y-2">
+                  <span class="font-mono text-xs ${accentCls}">${escapeHtml(channel.handle)}</span>
+                  <a href="${permalink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold ${accentBadgeClass(channel.accent)} hover:opacity-90 transition">
+                    <span>View on Instagram</span>
+                    ${EXTERNAL_ICON}
+                  </a>
                 </div>
               </blockquote>
             </div>
@@ -530,15 +535,36 @@
       .join('');
   }
 
+  function buildPhotoSlidesHtml(gallery) {
+    return gallery.photos
+      .map((photo, idx) => {
+        const captionHtml = photo.caption
+          ? `<figcaption class="mt-2 text-xs text-[var(--muted)] px-1">${escapeHtml(photo.caption)}</figcaption>`
+          : '';
+        return `
+          <figure class="ig-slide-card ${idx === 0 ? '' : 'ig-slide-hidden'}" data-ig-col="${gallery.key}">
+            <div class="rounded-2xl overflow-hidden border border-[var(--line)] bg-black/20 aspect-square flex items-center justify-center">
+              <img
+                src="${photo.src}"
+                alt="${escapeHtml(photo.alt || photo.caption || gallery.title)}"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                loading="lazy"
+              />
+            </div>
+            ${captionHtml}
+          </figure>`;
+      })
+      .join('');
+  }
+
   function renderMaking() {
-    const { channels, volunteering, autoplayIntervalMs } = window.SITE_DATA.making;
+    const { channels, artGallery, volunteering } = window.SITE_DATA.making;
     const container = document.getElementById('view-making');
     if (!container) return;
 
     const makes = channels.makes;
     const bakes = channels.bakes;
-    const totalPosts = makes.posts.length + bakes.posts.length;
-    const intervalSec = (autoplayIntervalMs / 1000).toFixed(1).replace(/\.0$/, '');
+    const art = artGallery;
 
     const volunteeringHtml = volunteering
       .map(
@@ -551,41 +577,20 @@
       .join('');
 
     container.innerHTML = `
-      <!-- DUAL SIDE-BY-SIDE INSTAGRAM CAROUSELS -->
+      <!-- MAKING, ART & BAKING CAROUSELS -->
       <section class="cv-card rounded-3xl p-6 sm:p-8">
-        <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[var(--line)]">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">Creative Portfolio &amp; Social Feeds</span>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-0.5">Dual Instagram Portfolio Showcases</h2>
-            <p class="text-xs sm:text-sm text-[var(--muted)] mt-1">
-              Simultaneous side-by-side carousels for
-              <a href="${makes.profileUrl}" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline font-semibold">${escapeHtml(makes.handle)}</a>
-              (${makes.posts.length} posts) and
-              <a href="${bakes.profileUrl}" target="_blank" rel="noopener noreferrer" class="text-[var(--accent-3)] hover:underline font-semibold">${escapeHtml(bakes.handle)}</a>
-              (${bakes.posts.length} posts). Autoplay alternates between panels every ${intervalSec}s and pauses automatically on hover.
-            </p>
-          </div>
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[var(--line)]">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Making, Art &amp; Baking</h2>
 
-          <!-- Top Controls -->
           <div class="flex flex-wrap items-center gap-2 no-print">
             <button
               type="button"
               id="igAutoplayToggleBtn"
-              class="px-3.5 py-1.5 rounded-xl text-xs font-semibold badge-teal hover:opacity-90 transition inline-flex items-center gap-2"
-              title="Toggle Alternating Autoplay"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold badge-teal hover:opacity-90 transition inline-flex items-center gap-2"
+              title="Toggle Autoplay"
             >
               <span id="igAutoplayDot" class="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></span>
-              <span id="igAutoplayLabel">Autoplay: ON (Alternating)</span>
-            </button>
-
-            <button
-              type="button"
-              id="igSwapPanelsBtn"
-              class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-[var(--line)] bg-white/5 text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--accent-2)] transition inline-flex items-center gap-1.5"
-              title="Swap Post Groups Between ${escapeHtml(makes.handle)} and ${escapeHtml(bakes.handle)}"
-            >
-              <svg class="w-3.5 h-3.5 text-[var(--accent-2)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-              <span>Swap Panels (A ⇄ B)</span>
+              <span id="igAutoplayLabel">Autoplay</span>
             </button>
 
             <div class="inline-flex rounded-xl p-1 border border-[var(--line)] bg-black/20">
@@ -594,67 +599,85 @@
                 id="igModeCarouselBtn"
                 class="px-3 py-1 rounded-lg text-xs font-semibold badge-teal transition"
               >
-                Dual Carousels
+                Carousel
               </button>
               <button
                 type="button"
                 id="igModeGridBtn"
                 class="px-3 py-1 rounded-lg text-xs font-medium text-[var(--muted)] hover:text-[var(--text)] border border-transparent transition"
               >
-                Full Grid (${totalPosts})
+                Grid
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Autoplay Progress Bar & Status Strip -->
-        <div id="igAutoplayStatusStrip" class="mt-4 flex flex-col gap-1.5 no-print">
-          <div class="flex items-center justify-between text-[11px] font-mono text-[var(--muted)]">
-            <span id="igNextTurnIndicator">Next flip: <strong class="text-[var(--accent)]">${escapeHtml(makes.handle)}</strong></span>
-            <span id="igHoverPauseStatus">Hover over either carousel to pause</span>
-          </div>
-          <div class="w-full h-1 rounded-full bg-white/5 overflow-hidden">
-            <div id="igAutoplayProgressBar" class="h-full bg-gradient-to-r from-[#66d0c8] via-[#8eb7ff] to-[#d8b36c] transition-all duration-100" style="width: 0%;"></div>
-          </div>
+        <!-- Blocked Embeds Notice (auto-shown only if browser tracking protection blocks Instagram) -->
+        <div id="igBlockedNotice" class="hidden mt-4 rounded-2xl border border-amber-400/35 bg-amber-400/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3 no-print">
+          <span class="text-xs sm:text-sm text-[var(--muted)]">Instagram embeds are blocked by your browser's tracking protection.</span>
+          <button
+            type="button"
+            id="igRetryEmbedsBtn"
+            class="shrink-0 px-3 py-1 rounded-lg text-xs font-semibold badge-gold hover:opacity-90 transition"
+          >
+            Retry
+          </button>
         </div>
 
-        <!-- 2-COLUMN RESPONSIVE SIDE-BY-SIDE LAYOUT -->
-        <div class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-          <!-- LEFT COLUMN: @nick_makes_stuff -->
-          <div id="makesPanelCard" data-ig-hover="makes" class="ig-panel-card sub-panel rounded-2xl p-4 sm:p-5 border border-teal-400/25">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[var(--line)]">
+        <!-- 3-COLUMN SIDE-BY-SIDE FEED -->
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start">
+          <!-- Manufacturing as Art and Sculpture (Local Photos) -->
+          <div id="artPanelCard" data-ig-hover="art" class="ig-panel-card sub-panel rounded-2xl p-4 sm:p-5 border border-blue-400/25">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-[var(--line)]">
               <div>
-                <div class="flex items-center gap-2">
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">${escapeHtml(makes.tagline)}</span>
-                  <span id="makesTurnBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full badge-teal">Next Flip</span>
-                </div>
-                <h3 class="text-lg font-bold mt-0.5">
-                  <a href="${makes.profileUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition">
-                    ${escapeHtml(makes.handle)}
-                  </a>
-                </h3>
+                <h3 class="text-lg font-bold leading-snug text-[var(--accent-2)]">${escapeHtml(art.title)}</h3>
+                <p class="text-xs text-[var(--muted)] mt-0.5">${escapeHtml(art.tagline)}</p>
               </div>
-              <a href="${makes.profileUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-semibold badge-teal hover:opacity-90 transition inline-flex items-center gap-1">
-                <span>Open Profile</span>
-                ${EXTERNAL_ICON}
-              </a>
+              <span id="artCounterBadge" class="font-mono text-xs px-2.5 py-1 rounded-lg badge-blue font-semibold shrink-0">1 / ${art.photos.length}</span>
             </div>
 
-            <div id="makesCarouselToolbar" class="flex flex-wrap items-center justify-between gap-2 my-3.5 no-print">
+            <div id="artCarouselToolbar" class="flex items-center justify-between gap-2 my-3 no-print">
               <div class="flex items-center gap-1.5">
-                <button type="button" data-ig-step="makes" data-ig-delta="-1" class="px-3 py-1.5 rounded-xl border border-[var(--line)] bg-white/5 hover:border-[var(--accent)] text-xs font-semibold inline-flex items-center gap-1 transition">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                  <span>Prev</span>
+                <button type="button" data-ig-step="art" data-ig-delta="-1" aria-label="Previous photo" class="p-1.5 rounded-lg border border-[var(--line)] bg-white/5 hover:border-[var(--accent-2)] transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 </button>
-                <button type="button" data-ig-step="makes" data-ig-delta="1" class="px-3 py-1.5 rounded-xl border border-[var(--line)] bg-white/5 hover:border-[var(--accent)] text-xs font-semibold inline-flex items-center gap-1 transition">
-                  <span>Next</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                <button type="button" data-ig-step="art" data-ig-delta="1" aria-label="Next photo" class="p-1.5 rounded-lg border border-[var(--line)] bg-white/5 hover:border-[var(--accent-2)] transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </button>
               </div>
-              <div class="flex items-center gap-2.5">
-                <span id="makesCounterBadge" class="font-mono text-xs px-2.5 py-1 rounded-lg badge-teal font-semibold">1 / ${makes.posts.length}</span>
-                <div id="makesDotsBar" class="flex items-center gap-1"></div>
+              <div id="artDotsBar" class="flex items-center gap-1.5"></div>
+            </div>
+
+            <div id="artViewport" class="ig-carousel-viewport space-y-4">
+              ${buildPhotoSlidesHtml(art)}
+            </div>
+          </div>
+
+          <!-- @nick_makes_stuff -->
+          <div id="makesPanelCard" data-ig-hover="makes" class="ig-panel-card sub-panel rounded-2xl p-4 sm:p-5 border border-teal-400/25">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-[var(--line)]">
+              <div>
+                <h3 class="text-lg font-bold">
+                  <a href="${makes.profileUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition inline-flex items-center gap-1.5">
+                    <span>${escapeHtml(makes.handle)}</span>
+                    ${EXTERNAL_ICON}
+                  </a>
+                </h3>
+                <p class="text-xs text-[var(--muted)] mt-0.5">${escapeHtml(makes.tagline)}</p>
               </div>
+              <span id="makesCounterBadge" class="font-mono text-xs px-2.5 py-1 rounded-lg badge-teal font-semibold shrink-0">1 / ${makes.posts.length}</span>
+            </div>
+
+            <div id="makesCarouselToolbar" class="flex items-center justify-between gap-2 my-3 no-print">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-ig-step="makes" data-ig-delta="-1" aria-label="Previous post" class="p-1.5 rounded-lg border border-[var(--line)] bg-white/5 hover:border-[var(--accent)] transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button type="button" data-ig-step="makes" data-ig-delta="1" aria-label="Next post" class="p-1.5 rounded-lg border border-[var(--line)] bg-white/5 hover:border-[var(--accent)] transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+              <div id="makesDotsBar" class="flex items-center gap-1.5"></div>
             </div>
 
             <div id="makesViewport" class="ig-carousel-viewport space-y-4">
@@ -662,41 +685,31 @@
             </div>
           </div>
 
-          <!-- RIGHT COLUMN: @nick_bakes_stuff -->
+          <!-- @nick_bakes_stuff -->
           <div id="bakesPanelCard" data-ig-hover="bakes" class="ig-panel-card sub-panel rounded-2xl p-4 sm:p-5 border border-amber-400/25">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[var(--line)]">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-[var(--line)]">
               <div>
-                <div class="flex items-center gap-2">
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-3)]">${escapeHtml(bakes.tagline)}</span>
-                  <span id="bakesTurnBadge" class="hidden text-[10px] font-mono px-2 py-0.5 rounded-full badge-gold">Next Flip</span>
-                </div>
-                <h3 class="text-lg font-bold mt-0.5">
-                  <a href="${bakes.profileUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-3)] transition">
-                    ${escapeHtml(bakes.handle)}
+                <h3 class="text-lg font-bold">
+                  <a href="${bakes.profileUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-3)] transition inline-flex items-center gap-1.5">
+                    <span>${escapeHtml(bakes.handle)}</span>
+                    ${EXTERNAL_ICON}
                   </a>
                 </h3>
+                <p class="text-xs text-[var(--muted)] mt-0.5">${escapeHtml(bakes.tagline)}</p>
               </div>
-              <a href="${bakes.profileUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-semibold badge-gold hover:opacity-90 transition inline-flex items-center gap-1">
-                <span>Open Profile</span>
-                ${EXTERNAL_ICON}
-              </a>
+              <span id="bakesCounterBadge" class="font-mono text-xs px-2.5 py-1 rounded-lg badge-gold font-semibold shrink-0">1 / ${bakes.posts.length}</span>
             </div>
 
-            <div id="bakesCarouselToolbar" class="flex flex-wrap items-center justify-between gap-2 my-3.5 no-print">
+            <div id="bakesCarouselToolbar" class="flex items-center justify-between gap-2 my-3 no-print">
               <div class="flex items-center gap-1.5">
-                <button type="button" data-ig-step="bakes" data-ig-delta="-1" class="px-3 py-1.5 rounded-xl border border-[var(--line)] bg-white/5 hover:border-[var(--accent-3)] text-xs font-semibold inline-flex items-center gap-1 transition">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                  <span>Prev</span>
+                <button type="button" data-ig-step="bakes" data-ig-delta="-1" aria-label="Previous post" class="p-1.5 rounded-lg border border-[var(--line)] bg-white/5 hover:border-[var(--accent-3)] transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 </button>
-                <button type="button" data-ig-step="bakes" data-ig-delta="1" class="px-3 py-1.5 rounded-xl border border-[var(--line)] bg-white/5 hover:border-[var(--accent-3)] text-xs font-semibold inline-flex items-center gap-1 transition">
-                  <span>Next</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                <button type="button" data-ig-step="bakes" data-ig-delta="1" aria-label="Next post" class="p-1.5 rounded-lg border border-[var(--line)] bg-white/5 hover:border-[var(--accent-3)] transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </button>
               </div>
-              <div class="flex items-center gap-2.5">
-                <span id="bakesCounterBadge" class="font-mono text-xs px-2.5 py-1 rounded-lg badge-gold font-semibold">1 / ${bakes.posts.length}</span>
-                <div id="bakesDotsBar" class="flex items-center gap-1"></div>
-              </div>
+              <div id="bakesDotsBar" class="flex items-center gap-1.5"></div>
             </div>
 
             <div id="bakesViewport" class="ig-carousel-viewport space-y-4">
@@ -709,13 +722,7 @@
       <!-- VOLUNTEERING & HOBBIES -->
       <section id="section-volunteering" class="cv-card rounded-3xl p-6 sm:p-8">
         <div class="flex items-center justify-between gap-4 cursor-pointer select-none" data-accordion-toggle="volunteering-body" data-chevron="volunteering-chevron">
-          <div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="font-mono text-xs uppercase tracking-widest text-[var(--accent-2)]">Outreach, Mentorship &amp; Craft</span>
-              <span class="text-xs font-mono px-2.5 py-0.5 rounded-full badge-teal">${volunteering.length} Entries</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-0.5">VOLUNTEERING &amp; HOBBIES</h2>
-          </div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Volunteering &amp; Hobbies</h2>
           <button type="button" aria-label="Toggle Volunteering Section" class="p-2 rounded-xl border border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)] transition no-print">
             ${CHEVRON_ICON('volunteering-chevron', false)}
           </button>
@@ -869,6 +876,8 @@
         <span class="font-bold text-[var(--text)]">${escapeHtml(profile.fullTitle)}</span>
         <span>•</span>
         <span>${escapeHtml(profile.role)}</span>
+        <span>•</span>
+        <a href="${profile.links.linkedin}" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">LinkedIn</a>
         <span>•</span>
         <a href="${profile.links.googleScholar}" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Google Scholar</a>
         <span>•</span>

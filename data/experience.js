@@ -13,7 +13,7 @@ window.SITE_DATA.experience = {
   featuredRole: {
     id: 'fleet-robotics',
     company: 'Fleet Robotics',
-    role: 'Senior Robotics and Magnetics Analytical Engineer',
+    role: 'Principle Research and Development Engineer (Previously Senior Robotics and Magnetics Analytical Engineer)',
     dates: 'March 2024 – Present',
     location: 'Somerville, MA',
     overview: 'Multidisciplinary robotics R&D spanning electromagnetic adhesion, robot simulation and kinematics, mechanical testing, materials engineering, intellectual property, laboratory infrastructure, EHS compliance, prototyping, and technical team development.',

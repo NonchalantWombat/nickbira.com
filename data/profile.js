@@ -11,7 +11,7 @@ window.SITE_DATA.profile = {
   name: 'Nicholas P. Bira',
   credentials: 'PhD',
   fullTitle: 'Nicholas P. Bira, PhD',
-  role: 'Senior Robotics & Magnetics Analytical Engineer',
+  role: 'Principle Research and Development Engineer',
   tagline: 'Entrepreneurial PhD Roboticist • Hardware Systems, Magnetics & Simulation',
   location: 'Somerville, MA',
   eyebrow: 'Summary & Biography',
@@ -22,6 +22,7 @@ window.SITE_DATA.profile = {
   },
   bio: 'Entrepreneurial PhD roboticist with deep cross-disciplinary expertise in hardware systems, electromechanical design, simulation, and manufacturing. Founder and product leader with hands-on experience scaling from prototype to production. Proven ability to lead high-performing teams, secure funding through federal grants, and build technically complex products across robotics, magnetics, and education. Passionate about building bold, functional products that solve real-world problems.',
   links: {
+    linkedin: 'https://www.linkedin.com/in/nicholasbira/',
     googleScholar: 'https://scholar.google.com/citations?user=-J8YrdAAAAAJ',
     igMakes: 'https://www.instagram.com/nick_makes_stuff/',
     igBakes: 'https://www.instagram.com/nick_bakes_stuff/'

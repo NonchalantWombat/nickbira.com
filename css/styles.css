@@ -47,6 +47,7 @@ html.light {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  overflow-x: clip;
 }
 
 body {
@@ -231,11 +232,11 @@ html.light .badge-gold {
   box-shadow: 0 0 0 5px rgba(102, 208, 200, 0.14);
 }
 
-/* Achievement / Education 150px Left Emblem Box */
+/* Compact Education Emblem Box (2x2 Grid) */
 .achievement-image-box {
-  width: 144px;
-  height: 144px;
-  flex: 0 0 144px;
+  width: 84px;
+  height: 84px;
+  flex: 0 0 84px;
 }
 
 /* Career Timeline Accent Line */
@@ -345,14 +346,15 @@ html.light .ig-embed-shell blockquote.instagram-media {
   background: #ffffff !important;
 }
 
-/* Keep inactive carousel slides off-screen rather than display:none so Instagram iframes compute height properly */
+/* Keep inactive carousel slides off-screen at natural height (no height:0 / display:none)
+   so Firefox and Chrome both compute Instagram iframe dimensions accurately */
 .ig-carousel-viewport {
   position: relative;
   width: 100%;
 }
 
 .ig-slide-card {
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition: opacity 0.3s ease;
 }
 
 .ig-slide-card.ig-slide-hidden {
@@ -360,8 +362,7 @@ html.light .ig-embed-shell blockquote.instagram-media {
   left: -9999px !important;
   top: 0 !important;
   width: 100% !important;
-  height: 0 !important;
-  overflow: hidden !important;
+  visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }
