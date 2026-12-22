@@ -20,7 +20,8 @@ window.SITE_DATA.education = [
     details: [
       { label: 'Institution', value: 'Oregon State University, Corvallis, OR' },
       { label: 'Graduation', value: 'September 12, 2022' },
-      { label: 'Final GPA', value: '3.84', highlight: true }
+      { label: 'Final GPA', value: '3.84', highlight: true },
+      { label: 'Thesis', value: 'Robotic Actuation and Control with Programmable, Field-Activated Material Systems', bold: true }
     ]
   },
   {

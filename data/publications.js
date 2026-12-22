@@ -46,22 +46,22 @@ window.SITE_DATA.publications = [
   {
     year: '2020',
     type: 'journal',
-    venue: 'Frontiers in Robotics and AI (October 23rd, 2020)',
+    venue: 'Frontiers in Robotics and AI (October 23rd, 2020) — 81 Citations',
     title: 'A Review of Magnetic Elastomers and Their Role in Soft Robotics',
     accent: 'teal'
   },
   {
     year: '2020',
     type: 'conference',
-    venue: 'ICRA 2020 (August 2020)',
-    title: 'Open-Source 3D-Printed Electroactive Hydraulic Valves for Soft Robotic Applications',
+    venue: 'ICRA 2020 (August 2020) — Presented on soft robotic control methods involving ER fluids and miniaturized high-voltage pressure valves',
+    title: 'Open-Source 3D-Printed Electroactive Hydraulic Valves for Use in Soft Robotic Applications',
     accent: 'blue'
   },
   {
     year: '2018',
     type: 'conference',
-    venue: 'RoboSoft 2018 in Livorno, Italy (April 24 – May 1, 2018)',
-    title: 'Applied ultrasound imaging to enhance prosthetic device fabrication methods',
+    venue: 'RoboSoft 2018 in Livorno, Italy (April 24 – May 1, 2018) — Presented on soft elastomeric sensor design for tissue imaging to enhance prosthetic device fabrication methods',
+    title: 'Measurement of Tissue Stiffness Using Soft eGa-In Sensors and Pressure Application',
     accent: 'blue'
   },
   {

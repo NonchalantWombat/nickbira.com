@@ -44,15 +44,17 @@ window.SITE_DATA.experience = {
       }
     ],
     executiveSummary: [
-      'Performed extensive FEA using COMSOL Multi-Physics simulations (AC/DC) to deliver predictive solutions for remote robotics performing ship hull inspections',
-      'Coordinated with manufacturers and assembled and tested electromechanical assemblies',
+      'Performed extensive FEA using COMSOL Multi-Physics simulations (AC/DC, coupled thermal/mechanical) and LTSpice/SciPy to deliver predictive solutions for autonomous amphibious robotics performing ship hull inspections',
+      'Architected system-level mechanical and electromagnetic designs—including custom fasteners, injection-molded and overmolded/sealed hardware, rubber-to-metal bonded parts, flex PCBs, cables, and connectors—transitioning concepts through <strong>EVT/DVT/PVT</strong> validation phases',
       'Team lead for the design and simulation of custom magnetic robotic hardware, achieving over <strong>400% improvement in adhesion performance</strong> over initial designs',
-      'Developed a fully parameterized and accurate physics-based simulation environment for the product to de-risk software development in parallel with hardware maturation (Python, MuJoCo, Unity)',
-      'Managed rapid prototyping facilities including multiple 3D printers and laser cutters',
-      'Diagnosed electromechanical systems failures and collaborated with global sourcing partners to navigate changing trade conditions',
-      'Oversaw compliance with ITAR and EAR export regulations',
-      'Co-authored multiple SBIR (federal and Navy) and industry grants for electromagnetic hardware R&D',
-      'Served as the company EH&S officer, managing hazardous materials and safety protocols in BSL-1 labs'
+      'Scaled custom actuator and magnetics manufacturing pipeline from prototype to in-house production of <strong>>200 units</strong>, instituting tight quality control, cost-reduction revisions, reliability forecasting, and lifecycle assessment',
+      'Developed a fully parameterized physics-based simulation environment (Python, MuJoCo, Unity) integrated with <strong>Bayesian optimization, reinforcement learning, and design-space exploration</strong> to de-risk software development, optimize multi-motor gaits, and bridge sim-to-real performance',
+      'Led hardware-in-the-loop (HIL) testing infrastructure (CNC-machined, pneumatic, and sensor-integrated rigs) to benchmark model predictions against empirical data and close the simulation–hardware feedback loop',
+      'Authored the foundational IP strategy framework and <strong>drafted 7 patent applications</strong>, safeguarding proprietary mechanical, electromagnetic, hardware, and software engineering assets',
+      'Managed rapid prototyping facilities (FDM/resin 3D printers, precision CNC machining, laser cutters, and fume hoods) and mentored <strong>nearly a dozen engineering interns and technicians</strong>',
+      'Diagnosed electromechanical system failures (magnetics, tolerances, flex PCBs, firmware, power delivery) and collaborated with global sourcing partners while overseeing ITAR and EAR export compliance',
+      'Co-authored multiple <strong>Phase 1 and Phase 2 US Navy SBIR</strong> and industry grant proposals focused on advanced materials, electromagnetic systems, simulation environments, and autonomous robot operations',
+      'Served as lead EH&S officer, managing hazardous materials, safety training, and compliance protocols across R&D, BSL-1 labs, and small-batch manufacturing'
     ],
     domains: [
       {
@@ -65,6 +67,9 @@ window.SITE_DATA.experience = {
         defaultOpen: true,
         items: [
           'Led development, optimization, manufacturing, calibration, and testing of electromagnetic permanent-magnet (EPM) adhesion systems, including V2.1 hardware and future R&D concepts.',
+          'Architected system-level mechanical and electrical subsystems—including custom fasteners, magnetic assemblies, injection-molded parts, overmolded and sealed hardware, rubber-to-metal bonded parts, flex PCBs, cables, and connectors—applying GD&T and tolerance stack-ups to balance tight packaging, magnetic coupling, and marine sealing constraints.',
+          'Scaled custom EPM actuator and magnetics manufacturing from prototype to in-house production of <strong>over 200 units</strong>, instituting scalable quality control, performance analytics for reliability forecasting, lifecycle assessment, and cost-reduction revisions.',
+          'Optimized electromagnetic and electrical assemblies across coupled multiphysics simulations (COMSOL, LTSpice, SciPy).',
           'Sourced custom electromagnetic components, steels, coatings, polymers, and manufacturing materials; worked directly with vendors to define specifications, obtain competitive quotes, and maintain consistent magnetic and mechanical properties.',
           'Performed incoming QA and compatibility assessments covering ferromagnetic performance, nickel coatings, waterproofing, chemical exposure, temperature, friction, compression, and material interactions.',
           'Maintained EPM CAD, manufacturing documentation, calibration procedures, custom test hardware, and Python-based analysis/control tools.',
@@ -87,7 +92,9 @@ window.SITE_DATA.experience = {
         defaultOpen: false,
         items: [
           'Developed and maintained physics-based robot simulation environments, engineering calculators, and performance-analysis tools covering statics, dynamics, adhesion factors of safety, brushing coverage, and locomotion.',
-          'Built and maintained MuJoCo simulation environments including steel-wall and animated ship-hull environments.',
+          'Coupled multiphysics MuJoCo simulation environments with COMSOL FEA to model electromagnetic performance, contact mechanics, thermal/mechanical dynamics, motor performance, and rubber friction across steel-wall and animated ship-hull environments.',
+          'Integrated <strong>Bayesian optimization and reinforcement learning</strong> to tune multi-motor control parameters, refine robot gaits, and bridge sim-to-real performance for autonomous amphibious operations.',
+          'Built <strong>design-space exploration</strong> tools linking kinematic constraints, motorized joint torque-speed profiles, and mass distributions to inform actuator sizing, robot geometry, energy efficiency, and optimized sensor placement.',
           'Created pipelines for translating production CAD geometry, mass properties, centers of mass, moments of inertia, friction parameters, joint geometry, travel limits, and other physical parameters into kinematically accurate simulation models.',
           'Maintained Python tooling that automatically populates robot XML models using physical attributes derived from current CAD releases.',
           'Developed CI-oriented simulation tests to identify incompatibilities between mechanical design releases and software behavior.',
@@ -109,6 +116,7 @@ window.SITE_DATA.experience = {
         items: [
           'Maintained footpad CAD and tracked critical geometric parameters governing EPM normal force, shear capacity, compliance, and adhesion.',
           'Characterized stress, strain, compression, creep, friction, thermal behavior, chemical compatibility, electrical effects, and magnetic interactions between compliant footpads, EPM assemblies, coatings, and vessel surfaces.',
+          'Modeled and analyzed first-order tribological and contact mechanics behaviors—including compliance, friction, and soft material deformation—to optimize adhesion performance on wet, contaminated, and irregular hull surfaces.',
           'Conducted coefficient-of-friction studies across representative and edge-case surfaces including marine coatings, biofouling, rust, sand, contamination, and degraded substrates.',
           'Designed and sourced application-specific footpad concepts to optimize adhesion for individual ship deployments and surface conditions.',
           'Evaluated novel elastomers and polymers for saltwater durability, UV resistance, chemical compatibility, friction, manufacturability, temperature behavior, and mechanical compliance.',
@@ -125,7 +133,7 @@ window.SITE_DATA.experience = {
         accent: 'teal',
         defaultOpen: false,
         items: [
-          'Designed, maintained, and upgraded specialized test systems including the EPM Stomper, EPM Slipper, Shimadzu calibration tester, linear-actuator dynamometer, EPM test machine, pressure-cycling systems, and associated electromechanical fixtures.',
+          'Designed, maintained, and upgraded specialized test systems including the EPM Stomper, EPM Slipper, Shimadzu calibration tester, linear-actuator dynamometer, EPM test machine, pressure-cycling systems, and CNC-machined, pneumatic, sensor-integrated <strong>hardware-in-the-loop (HIL)</strong> rigs to validate simulation predictions against empirical hardware data.',
           'Maintained CAD, firmware interfaces, microcontroller configurations, Python control scripts, sensor acquisition tools, and automated test routines for laboratory equipment.',
           'Developed multiple test-control profiles and post-processing workflows to extract useful information from sensor data while minimizing unnecessary repeat testing.',
           'Troubleshot firmware, embedded communications, microcontrollers, sensors, and data-acquisition systems supporting mechanical and electromagnetic experiments.',
@@ -152,6 +160,7 @@ window.SITE_DATA.experience = {
           'Developed IP strategy around robotic locomotion, electromagnetic adhesion, compliant mechanisms, waterproof assemblies, linear actuators, friction interfaces, docking systems, operational methods, industrial design/aesthetics, sensor fusion, and user interfaces.',
           'Organized and consolidated Fleet\'s existing and prospective intellectual-property docket, technical disclosures, supporting documentation, and legal communications.',
           'Managed technical considerations surrounding inventor attribution, public disclosure, prior art, international filings, and IP due diligence.',
+          'Authored Fleet\'s foundational IP strategy framework and <strong>drafted 7 patent applications</strong>, safeguarding proprietary mechanical, electromagnetic, hardware, and software engineering assets.',
           'Authored technical analyses and engineering responses to USPTO office actions supporting pending patent applications.',
           'Prepared Fleet\'s <strong>IP-status information as a structured table for fundraising and investor diligence</strong>.',
           'Supported development of a defensible near- and long-term strategy for protecting the company\'s robot architecture and core technologies.'
@@ -184,7 +193,7 @@ window.SITE_DATA.experience = {
         accent: 'teal',
         defaultOpen: false,
         items: [
-          'Managed day-to-day readiness of FDM and resin additive-manufacturing equipment used for engineering development.',
+          'Supervised rapid prototyping infrastructure—including FDM and resin 3D printers, precision CNC machining, laser cutters, and fume hoods—supporting on-demand production and transitioning early-stage hardware concepts through <strong>EVT/DVT/PVT</strong> validation phases.',
           'Performed preventative maintenance including lubrication, grease removal, PTFE replacement, nozzle/hotend servicing, filament clearing, cold pulls, filter replacement, and resin-system cleaning.',
           'Managed inventories of filament, resin, replacement hotends, nozzles, PTFE tubing, filters, and other printing consumables.',
           'Maintained compliant storage, labeling, handling, and hazardous-waste procedures for resin and IPA.',
@@ -200,7 +209,8 @@ window.SITE_DATA.experience = {
         accent: 'blue',
         defaultOpen: false,
         items: [
-          'Managed and mentored interns and technicians, including scheduling, project direction, technical training, experimental methods, tool use, and data-collection best practices.',
+          'Established technical schedules and provided mentorship and project direction to <strong>nearly a dozen engineering interns and technicians</strong>, covering technical training, experimental methods, tool use, and data-collection best practices.',
+          'Maintained rigorous project and documentation hygiene using <strong>Atlassian tools (Jira, Confluence/Wiki) and GitHub</strong>, driving cross-team traceability across CAD releases, simulation frameworks, bi-weekly sprint planning, and hardware testing.',
           'Interviewed and evaluated candidates for internship and technician positions based on technical experience and project needs.',
           'Coordinated with sponsoring organizations regarding intern progress, funding, expectations, and program requirements.',
           'Wrote letters of recommendation and provided scholarship and career-development feedback.',
@@ -221,12 +231,13 @@ window.SITE_DATA.experience = {
       accent: 'teal',
       defaultOpen: true,
       bullets: [
-        'Independently managed soft robotics system development for education and translational applications',
-        'Co-taught a rapid hardware product development course for Harvard MBA students',
-        'Wrote multiple federal and private grants',
-        'Coordinated with key stakeholders for educational product adoption',
+        'Directed design and translational development of soft robotics systems for K–12 education and industrial applications, integrating mechanical design, materials engineering, and user feedback to evaluate scalability and market readiness',
+        'Acted as product owner for multiple hands-on robotic educational toolkits, conducting frequent classroom testing with children and teachers',
+        'Oversaw cross-functional coordination among engineering, academic, and business teams, defining product requirements and validation criteria aligned with pedagogical and commercial objectives',
+        'Co-taught a rapid hardware product development course for Harvard MBA students, guiding early-stage innovators through iterative prototyping and commercialization strategy',
+        'Authored and contributed to multiple federal and industry research proposals, synthesizing technical feasibility analyses with market adoption strategies and stakeholder engagement',
         'Led multiple teams and mentored 7 students across multiple experience levels',
-        'Participated in regional NSF I-Corps training at MIT (Spring 2023)'
+        'Participated in regional NSF I-Corps commercialization training at MIT (Spring 2023)'
       ]
     },
     {
@@ -238,9 +249,10 @@ window.SITE_DATA.experience = {
       accent: 'blue',
       defaultOpen: true,
       bullets: [
-        'Researched soft robotics and novel actuator design',
-        'Taught undergraduate engineering courses',
-        'Developed unique hardware testing apparatus'
+        'Conducted 5+ years of research in soft robotics and smart-material actuation—integrating electromagnetics, materials science, and control theory—resulting in 5 first-author peer-reviewed publications and a patent',
+        'Led multi-year investigations into hybrid actuator architectures with tunable stiffness and torque, developing analytical, magnetostatic, and FEA frameworks to study force transmission, torque modulation, and energy efficiency',
+        'Designed custom simulation environments and quantitative experimental evaluation platforms to measure capability limits, contact dynamics, and mechanical/thermal performance of novel polymer-based soft actuators',
+        'Taught numerous undergraduate engineering courses and labs covering robotics prototyping, hardware development, 3D printing, firmware, electronics, physics, electrical engineering, mathematical modeling, and material testing'
       ]
     },
     {
@@ -252,9 +264,8 @@ window.SITE_DATA.experience = {
       accent: 'gold',
       defaultOpen: true,
       bullets: [
-        'Manufactured resin-cast components and custom 3D prints',
-        'Managed product lifecycle from design to customer delivery',
-        'Created high fidelity 3D visual renders for grant applications'
+        'Founded and operated a profitable small-scale manufacturing business producing resin-cast components, custom 3D prints, and high-fidelity 3D visual renders for research and grant applications',
+        'Managed full product lifecycle—design, fabrication, marketing, customer engagement, and delivery—while scaling operational workflows for small-batch manufacturing under tight timelines'
       ]
     },
     {
@@ -286,7 +297,7 @@ window.SITE_DATA.experience = {
       accent: 'blue',
       defaultOpen: true,
       bullets: [
-        'Developed wearable VR devices integrating compliant materials and 3D printing'
+        'Developed wearable devices combining ultrasound transducers, EMG, virtual reality, compliant materials, 3D printing, and Unreal Engine'
       ]
     },
     {
@@ -307,7 +318,11 @@ window.SITE_DATA.experience = {
       category: 'Research & Teaching',
       accent: 'blue',
       defaultOpen: true,
-      summary: 'Analyzed imaging sites and toured the Amgen facilities'
+      bullets: [
+        'Wrote MATLAB code to process and analyze human gait motion data from a lower-leg assistive robot, integrating EMG and kinematic data to model gait cycles',
+        'Analyzed how targeting specific muscle groups with the robotic device influenced locomotion, providing insights into human-robot interaction and biomechanical assistance',
+        'Analyzed imaging sites and toured the Amgen facilities'
+      ]
     },
     {
       id: 'prior-role-stemta',
@@ -321,13 +336,17 @@ window.SITE_DATA.experience = {
     },
     {
       id: 'prior-role-3dclub',
-      title: '3D Printing Club Leadership — University of Missouri',
+      title: 'President, 3D Printing Club — University of Missouri',
       period: '2015 – 2017',
       location: 'Columbia, MO',
       category: 'Leadership',
       accent: 'teal',
       defaultOpen: true,
-      summary: 'Built a large-format FDM printer and led club projects'
+      bullets: [
+        'Planned and supervised a tactile 3D campus map project to assist blind and visually impaired students',
+        'Designed a series of 3D-printed prosthetic tools with a universal interface for multiple functionalities',
+        'Designed and constructed an extra-large (1 cubic meter build volume) FDM-style 3D printer'
+      ]
     },
     {
       id: 'prior-role-osureu',
