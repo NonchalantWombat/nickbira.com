@@ -51,7 +51,7 @@ window.SITE_DATA.profile = {
       accent: 'gold'
     },
     {
-      value: '10',
+      value: '13',
       label: 'Fellowships & Honors',
       detail: 'NSF GRFP, MIT Amgen Scholar, OMSI Fellow, Provost’s Fellow',
       targetTab: 'publications',

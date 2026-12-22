@@ -11,7 +11,7 @@ window.SITE_DATA.publications = [
   {
     year: '2022',
     type: 'journal',
-    venue: 'Frontiers in Materials (December 1st, 2022)',
+    venue: 'Frontiers in Materials (December 1st, 2022) — First-Author Journal Paper (Filed Patent)',
     title: 'A Low-Power Magnetorheological Fluid Clutch Utilizing Electropermanent Magnet Arrays',
     accent: 'teal'
   },
@@ -39,21 +39,21 @@ window.SITE_DATA.publications = [
   {
     year: '2022',
     type: 'journal',
-    venue: 'Smart Materials and Structures (March 7th, 2022)',
+    venue: 'Smart Materials and Structures (March 7th, 2022) — First-Author Journal Paper',
     title: 'Tuning the Grasping Strength of Soft Actuators with Magnetic Elastomer Fingertips',
     accent: 'teal'
   },
   {
     year: '2020',
     type: 'journal',
-    venue: 'Frontiers in Robotics and AI (October 23rd, 2020) — 81 Citations',
+    venue: 'Frontiers in Robotics and AI (October 23rd, 2020) — First-Author Journal Paper • 81 Citations',
     title: 'A Review of Magnetic Elastomers and Their Role in Soft Robotics',
     accent: 'teal'
   },
   {
     year: '2020',
     type: 'conference',
-    venue: 'ICRA 2020 (August 2020) — Presented on soft robotic control methods involving ER fluids and miniaturized high-voltage pressure valves',
+    venue: 'ICRA 2020 (August 2020) — First-Author Conference Paper; presented on soft robotic control methods involving ER fluids and miniaturized high-voltage pressure valves',
     title: 'Open-Source 3D-Printed Electroactive Hydraulic Valves for Use in Soft Robotic Applications',
     accent: 'blue'
   },
@@ -74,57 +74,57 @@ window.SITE_DATA.publications = [
   {
     year: '2016',
     type: 'talk',
-    venue: 'Power Up to the Summit 2016 in Saint Louis, MO',
-    description: 'Demonstrated assistive technology applications',
+    venue: 'Power Up to the Summit 2016 in Saint Louis, MO (April 18, 2016)',
+    description: 'Presented on the state of 3D printing and its applications for assistive technologies to industry professionals',
     accent: 'blue'
   },
   {
     year: '2016–17',
     type: 'talk',
     venue: 'Fellowships Ambassador (Fall 2016 – Winter 2017)',
-    description: 'Advised on personal essays and applications',
+    description: 'Spoke at multiple information sessions and advised on personal essays and applications',
     accent: 'muted'
   },
   {
     year: '2014–16',
     type: 'talk',
-    venue: 'Local Physical Therapists and Medical Professionals in Columbia, MO',
-    description: '3D printing applications in therapy (2014–2016)',
+    venue: 'Local Physical Therapists and Medical Professionals in Columbia, MO (2014–2016)',
+    description: 'Presented on applications of 3D printing in the medical field to physical and occupational therapy departments',
     accent: 'muted'
   },
   {
     year: '2015',
     type: 'journal',
     venue: 'SciXchange Magazine (2015)',
-    description: 'Published educational science articles and videos',
+    description: 'Wrote science communication articles/blogs and collaborated with journalism students to produce a professional-grade educational video',
     accent: 'teal'
   },
   {
     year: '2015',
     type: 'conference',
-    venue: 'BMES Midwest Conference at University of Akron (2015)',
-    description: 'Presented OSU research on soft sensors and robotics',
+    venue: 'BMES Midwest Conference at University of Akron, OH (2015)',
+    description: 'Presented OSU research on soft sensors and soft robotics',
     accent: 'blue'
   },
   {
-    year: '2016',
+    year: '2014 & 2016',
     type: 'talk',
-    venue: 'Undergrad Research Symposium at University of Missouri (2016)',
-    description: 'Presented rodent research and 3D scanning projects',
+    venue: 'Undergrad Research Symposium at University of Missouri (2014 & 2016)',
+    description: 'Presented twice on rodent gait research and 3D printing/scanning projects',
     accent: 'blue'
   },
   {
-    year: '2016',
+    year: '2015',
     type: 'talk',
-    venue: 'Beyond the Columns Presentation (2016)',
-    description: 'Showcased OSU soft robotics research',
+    venue: 'Beyond the Columns Presentation at University of Missouri (Fall 2015)',
+    description: 'Presented summer REU soft robotics research performed at Oregon State University',
     accent: 'blue'
   },
   {
     year: '2015',
     type: 'talk',
     venue: 'Health Research Symposium at University of Missouri (Spring 2015)',
-    description: 'Presented on rodent gait adaptation due to exercise',
+    description: 'Presented on running rodent research and joint angles of mouse gait adaptation due to long-term exercise',
     accent: 'blue'
   }
 ];
@@ -137,7 +137,7 @@ window.SITE_DATA.awards = [
   },
   {
     date: 'Spring 2018',
-    text: 'Oregon Museum of Science and Industry Science Communication Fellow – Spring 2018',
+    text: 'Oregon Museum of Science and Industry (OMSI) Science Communication Fellow – Developed soft robotics curriculum for children and engaged >900 visitors at "Meet a Scientist" events',
     accent: 'teal'
   },
   {
@@ -177,7 +177,22 @@ window.SITE_DATA.awards = [
   },
   {
     date: '2016',
-    text: 'Mortar Board, University of Missouri (2016)',
+    text: 'Mortar Board, University of Missouri Friars Chapter Member (2016)',
+    accent: 'gold'
+  },
+  {
+    date: '2015',
+    text: 'Hughes Research Fellowship Recipient – University of Missouri (2015)',
+    accent: 'teal'
+  },
+  {
+    date: '2014',
+    text: 'Discovery Fellowship Recipient – University of Missouri (2014)',
+    accent: 'blue'
+  },
+  {
+    date: '2014',
+    text: 'Mathematics in the Life Sciences Fellowship Recipient – University of Missouri (2014)',
     accent: 'gold'
   }
 ];

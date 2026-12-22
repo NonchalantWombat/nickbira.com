@@ -46,7 +46,7 @@ window.SITE_DATA.experience = {
     executiveSummary: [
       'Performed extensive FEA using COMSOL Multi-Physics simulations (AC/DC, coupled thermal/mechanical) and LTSpice/SciPy to deliver predictive solutions for autonomous amphibious robotics performing ship hull inspections',
       'Architected system-level mechanical and electromagnetic designs—including custom fasteners, injection-molded and overmolded/sealed hardware, rubber-to-metal bonded parts, flex PCBs, cables, and connectors—transitioning concepts through <strong>EVT/DVT/PVT</strong> validation phases',
-      'Team lead for the design and simulation of custom magnetic robotic hardware, achieving over <strong>400% improvement in adhesion performance</strong> over initial designs',
+      'Team lead for the design and simulation of custom magnetic robotic hardware—improving adhesion performance by <strong>61% within the first month</strong> and evolving the architecture to achieve over <strong>400% improvement</strong> with next-generation hardware',
       'Scaled custom actuator and magnetics manufacturing pipeline from prototype to in-house production of <strong>>200 units</strong>, instituting tight quality control, cost-reduction revisions, reliability forecasting, and lifecycle assessment',
       'Developed a fully parameterized physics-based simulation environment (Python, MuJoCo, Unity) integrated with <strong>Bayesian optimization, reinforcement learning, and design-space exploration</strong> to de-risk software development, optimize multi-motor gaits, and bridge sim-to-real performance',
       'Led hardware-in-the-loop (HIL) testing infrastructure (CNC-machined, pneumatic, and sensor-integrated rigs) to benchmark model predictions against empirical data and close the simulation–hardware feedback loop',
@@ -193,7 +193,7 @@ window.SITE_DATA.experience = {
         accent: 'teal',
         defaultOpen: false,
         items: [
-          'Supervised rapid prototyping infrastructure—including FDM and resin 3D printers, precision CNC machining, laser cutters, and fume hoods—supporting on-demand production and transitioning early-stage hardware concepts through <strong>EVT/DVT/PVT</strong> validation phases.',
+          'Supervised rapid prototyping infrastructure—including a fleet of <strong>9 3D printers from 3 manufacturers</strong> (FDM and resin), precision CNC machining, laser cutters, and fume hoods—supporting on-demand production, firmware/hardware maintenance, and transitioning concepts through <strong>EVT/DVT/PVT</strong> validation phases.',
           'Performed preventative maintenance including lubrication, grease removal, PTFE replacement, nozzle/hotend servicing, filament clearing, cold pulls, filter replacement, and resin-system cleaning.',
           'Managed inventories of filament, resin, replacement hotends, nozzles, PTFE tubing, filters, and other printing consumables.',
           'Maintained compliant storage, labeling, handling, and hazardous-waste procedures for resin and IPA.',
@@ -209,7 +209,7 @@ window.SITE_DATA.experience = {
         accent: 'blue',
         defaultOpen: false,
         items: [
-          'Established technical schedules and provided mentorship and project direction to <strong>nearly a dozen engineering interns and technicians</strong>, covering technical training, experimental methods, tool use, and data-collection best practices.',
+          'Established technical schedules and hired, managed, and mentored <strong>nearly a dozen engineering interns and a full-time manufacturing technician</strong>, overseeing initial production of key robot sub-assemblies, technical training, and experimental best practices.',
           'Maintained rigorous project and documentation hygiene using <strong>Atlassian tools (Jira, Confluence/Wiki) and GitHub</strong>, driving cross-team traceability across CAD releases, simulation frameworks, bi-weekly sprint planning, and hardware testing.',
           'Interviewed and evaluated candidates for internship and technician positions based on technical experience and project needs.',
           'Coordinated with sponsoring organizations regarding intern progress, funding, expectations, and program requirements.',
@@ -231,12 +231,13 @@ window.SITE_DATA.experience = {
       accent: 'teal',
       defaultOpen: true,
       bullets: [
-        'Directed design and translational development of soft robotics systems for K–12 education and industrial applications, integrating mechanical design, materials engineering, and user feedback to evaluate scalability and market readiness',
-        'Acted as product owner for multiple hands-on robotic educational toolkits, conducting frequent classroom testing with children and teachers',
+        'Served as team leader of the Soft Robotics Toolkit at the Harvard BioDesign Lab (Prof. Conor Walsh), directing translational research, product development, and commercialization strategy',
+        'Developed 3 product lines for soft robotics education spanning silicone polymers, cardboard, injection-molded plastic, DC circuits, pressure vessels, and motors, acting as product owner with classroom testing',
+        'Designed, coordinated, and taught educational product focus groups with two student cohorts in collaboration with EXPLO summer camps',
         'Oversaw cross-functional coordination among engineering, academic, and business teams, defining product requirements and validation criteria aligned with pedagogical and commercial objectives',
-        'Co-taught a rapid hardware product development course for Harvard MBA students, guiding early-stage innovators through iterative prototyping and commercialization strategy',
-        'Authored and contributed to multiple federal and industry research proposals, synthesizing technical feasibility analyses with market adoption strategies and stakeholder engagement',
-        'Led multiple teams and mentored 7 students across multiple experience levels',
+        'Co-taught a rapid hardware product development course for Harvard MBA students covering prototyping, electronics, debugging, and manufacturing methodologies',
+        'Authored and contributed to multiple federal, regional, and industry research proposals, synthesizing technical feasibility analyses with market adoption strategies',
+        'Mentored 7 students across multiple experience levels—including graduate researchers in implantable devices and robotics—and coordinated on exoskeleton rehabilitation research',
         'Participated in regional NSF I-Corps commercialization training at MIT (Spring 2023)'
       ]
     },
@@ -264,7 +265,7 @@ window.SITE_DATA.experience = {
       accent: 'gold',
       defaultOpen: true,
       bullets: [
-        'Founded and operated a profitable small-scale manufacturing business producing resin-cast components, custom 3D prints, and high-fidelity 3D visual renders for research and grant applications',
+        'Founded and operated a profitable small-scale manufacturing business developing an MSLA 3D-printing and resin-casting pipeline for mass production of bespoke polyhedral tabletop dice sold via an online store, plus high-fidelity 3D visual renders for research and grant applications',
         'Managed full product lifecycle—design, fabrication, marketing, customer engagement, and delivery—while scaling operational workflows for small-batch manufacturing under tight timelines'
       ]
     },
@@ -297,18 +298,21 @@ window.SITE_DATA.experience = {
       accent: 'blue',
       defaultOpen: true,
       bullets: [
-        'Developed wearable devices combining ultrasound transducers, EMG, virtual reality, compliant materials, 3D printing, and Unreal Engine'
+        'Developed wearable devices—including wearable sensors and haptics for VR—combining ultrasound transducers, EMG, virtual reality, compliant materials, 3D printing, and Unreal Engine'
       ]
     },
     {
       id: 'prior-role-capstone',
       title: 'Senior Capstone/Coursework — University of Missouri',
-      period: 'April 2017',
+      period: 'Fall 2016 – Spring 2017',
       location: 'Columbia, MO',
       category: 'Engineering',
       accent: 'teal',
       defaultOpen: true,
-      summary: 'Developed base components and created a GUI interface through LabVIEW'
+      bullets: [
+        'Designed a modular, low-cost 3D-printed laparoscopic training kit for medical students',
+        'Built a pulse oximeter entirely from base components and created a GUI interface through LabVIEW'
+      ]
     },
     {
       id: 'prior-role-amgen',
@@ -319,20 +323,20 @@ window.SITE_DATA.experience = {
       accent: 'blue',
       defaultOpen: true,
       bullets: [
-        'Wrote MATLAB code to process and analyze human gait motion data from a lower-leg assistive robot, integrating EMG and kinematic data to model gait cycles',
+        'Wrote MATLAB code to process and analyze human gait motion data from a lower-leg assistive robot, integrating EMG data from four muscles with ankle and knee joint angles to model gait cycles',
         'Analyzed how targeting specific muscle groups with the robotic device influenced locomotion, providing insights into human-robot interaction and biomechanical assistance',
-        'Analyzed imaging sites and toured the Amgen facilities'
+        'Presented at the Amgen Symposium, networked across Amgen sites, and toured main-campus Amgen facilities'
       ]
     },
     {
       id: 'prior-role-stemta',
       title: 'STEM Education Lab Teaching Assistant — University of Missouri',
-      period: '2016 – 2017',
+      period: 'Fall 2015 – Spring 2017',
       location: 'Columbia, MO',
       category: 'Research & Teaching',
       accent: 'gold',
       defaultOpen: true,
-      summary: 'Facilitated learning opportunities in additive manufacturing'
+      summary: 'Taught undergraduate coursework on 3D printer technologies, 3D modeling, and printing methods, providing hands-on learning opportunities in additive manufacturing'
     },
     {
       id: 'prior-role-3dclub',
@@ -343,9 +347,9 @@ window.SITE_DATA.experience = {
       accent: 'teal',
       defaultOpen: true,
       bullets: [
-        'Planned and supervised a tactile 3D campus map project to assist blind and visually impaired students',
-        'Designed a series of 3D-printed prosthetic tools with a universal interface for multiple functionalities',
-        'Designed and constructed an extra-large (1 cubic meter build volume) FDM-style 3D printer'
+        'Planned and supervised three flagship projects: a tactile 3D campus map for blind and visually impaired students, a series of 3D-printed prosthetic tools with a universal multi-function interface, and an extra-large (1 cubic meter build volume) FDM 3D printer',
+        'Designed and assembled 3D-printed assistive devices (prosthetics, replacement limbs, and tools) for adults, children, and animals in the local community',
+        'Fundraised and led Print Anything at MU (2016), a student-run campus library 3D-printing service for students and faculty, hiring and overseeing 5 student staff over one year'
       ]
     },
     {
@@ -356,17 +360,23 @@ window.SITE_DATA.experience = {
       category: 'Research & Teaching',
       accent: 'blue',
       defaultOpen: true,
-      summary: 'Developed diagnostic tools for 4D prosthetic models'
+      bullets: [
+        'Designed and fabricated an array of soft strain gauges from silicone and liquid Gallium-Indium (eGa-In) to measure material stiffness as a diagnostic tool for creating 4D models of limb extremities',
+        'Targeted personalized 3D-printed prosthetic sockets/orthotics, wearable electronics, and biologically inspired systems'
+      ]
     },
     {
       id: 'prior-role-hughes',
       title: 'Hughes Undergraduate Research Fellow — University of Missouri',
-      period: 'Summer 2014',
+      period: 'Summer 2014 – Spring 2015',
       location: 'Columbia, MO',
       category: 'Research & Teaching',
       accent: 'gold',
       defaultOpen: true,
-      summary: 'Analyzed gait behavior discrepancies in mice'
+      bullets: [
+        'Developed a method for measuring small-mammal kinematics using GoPro cameras, 3D motion capture, and scientific rotoscoping (Mathematics in the Life Sciences Fellowship)',
+        'Analyzed discrepancies in mouse gait behavior before and after a week of intensive exercise'
+      ]
     }
   ]
 };

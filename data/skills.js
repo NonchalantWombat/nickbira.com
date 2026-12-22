@@ -10,25 +10,25 @@ window.SITE_DATA.skills = [
     code: '01',
     title: 'CAD, Additive Manufacturing & FEA Simulation',
     accent: 'teal',
-    description: '11+ years of mechanical, actuator, and electromagnetic design involving CAD, GD&T / tolerance stack-ups, additive manufacturing (SLS, SLA, DLP, FDM — Formlabs, Prusa), and part/assembly-level FEA simulation (COMSOL, Ansys, SolidWorks, Fusion 360, Onshape, Blender, Maya, SketchUp).',
-    tags: ['COMSOL', 'Ansys', 'SolidWorks', 'Fusion 360', 'Onshape', 'Blender', 'Maya', 'SketchUp', 'GD&T', 'SLS/SLA/DLP/FDM', 'Formlabs', 'Prusa', 'FEA']
+    description: '11+ years of mechanical, actuator, and electromagnetic design involving CAD (SolidWorks, Fusion 360, Onshape, Siemens NX, Blender, Maya, SketchUp), GD&T / tolerance stack-ups, part/assembly FEA (COMSOL, Ansys Maxwell, MATLAB/Simulink), and multi-platform additive manufacturing (SLS, SLA, MSLA, DLP, PolyJet, FDM — Formlabs, Stratasys Objet, Prusa, Bambu, Elegoo Mars/Saturn, MakerBot, Monoprice, TAZ).',
+    tags: ['COMSOL', 'Ansys Maxwell', 'SolidWorks', 'Fusion 360', 'Onshape', 'Siemens NX', 'Blender', 'GD&T', 'PolyJet/SLS/SLA/MSLA/FDM', 'Formlabs', 'Prusa', 'Bambu', 'FEA']
   },
   {
     code: '02',
-    title: 'Silicone Molding & Polymer Manufacturing',
+    title: 'Soft Goods, Silicone Molding & Polymer Manufacturing',
     accent: 'teal',
-    description: 'Extensive silicone molding (8+ years), thermoplastics, soft materials, resin formulation, and polymer material characterization experience.',
+    description: 'Extensive silicone molding (8+ years) and soft-goods/polymer manufacturing experience spanning thermoplastics, elastomers, liquid metals (eGa-In), composites, adhesives, foam, leather, textiles, resin formulation, pneumatic actuators, and non-linear/field-activated material modeling.',
     bullets: [
-      '4+ Years mold design and post-processing for cast resin components'
+      '4+ Years mold design and post-processing for cast resin and electromagnetic system components'
     ],
-    tags: ['Silicone Molding', 'Thermoplastics', 'Cast Resin', 'Resin Formulation', 'Soft Materials', 'Material Characterization', 'Mold Design']
+    tags: ['Silicone Molding', 'Soft Goods', 'Thermoplastics', 'Liquid Metals (eGa-In)', 'Cast Resin', 'Composites', 'Pneumatic Actuators', 'Mold Design']
   },
   {
     code: '03',
     title: 'Programming, Physics Simulation & Optimization',
     accent: 'blue',
     spanFull: true,
-    description: 'Fluent in Python, MATLAB, C++ (Arduino), HTML, JavaScript, CSS, R, ROS, VSCode, and Visual Studio; experienced in physically grounded robotics simulation (MuJoCo, Genesis, Unity, IsaacSim, PyBullet), scientific computing (NumPy, SciPy, Matplotlib, PyTorch, Scikit-learn), and robot data schemas (URDF, XML, JSON, TOML).',
+    description: 'Fluent in Python, MATLAB/Simulink, Octave, C++ (Arduino), HTML, JavaScript, CSS, R, ROS, VSCode, and Visual Studio; experienced in physically grounded robotics simulation (MuJoCo, Genesis, Unity, IsaacSim, PyBullet), scientific computing (NumPy, SciPy, Matplotlib, PyTorch, Scikit-learn), and robot data schemas (URDF, XML, JSON, TOML).',
     bullets: [
       'Applied Bayesian optimization, reinforcement learning, model-predictive control (MPC), contact/compliance modeling, and design-space exploration to tune robotic systems and bridge sim-to-real performance',
       'Experienced with cross-functional engineering workflows, version control (Git/GitHub), and project management tools (Jira, Confluence/Wiki, ERP)'

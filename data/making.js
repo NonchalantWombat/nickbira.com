@@ -74,34 +74,59 @@ window.SITE_DATA.making = {
   },
   volunteering: [
     {
-      period: '2021 – Present',
-      text: 'Mentored underrepresented minority students (2021 – Present)',
+      period: '2021 – Present • OSU & Harvard',
+      text: 'Long-term mentoring, teaching, and advising of underrepresented minority undergraduate and graduate researchers in STEM (8 to date)',
       accent: 'teal'
     },
     {
-      period: '2023 • Boston & Cambridge',
-      text: 'MassRobotics STEM events and Museum of Science engagements (2023)',
+      period: 'Sept – Dec 2023 • Boston & Cambridge',
+      text: 'Organized soft robotics tabling events at MassRobotics STEM Day, Robot Block Party, and the Museum of Science with the Harvard BioDesign Lab (~10,000 individuals engaged)',
       accent: 'blue'
+    },
+    {
+      period: '2023 • MIT',
+      text: 'Team Mentor & Technology Specialist for high school students designing assistive devices in the MIT BWSI CRE[AT]E Challenge 2023',
+      accent: 'teal'
+    },
+    {
+      period: 'Spring 2023 • MIT Media Lab',
+      text: 'Contributed to Junkyard Rave, a mixed-media hardware and AI-driven art installation hosted for several months in the MIT Media Lab',
+      accent: 'gold'
     },
     {
       period: '2021 – 2023',
-      text: 'Independent Artisan, resin-cast dice and candles independent business (2021–2023)',
+      text: 'Independent artisan and small-business owner crafting custom hand-made resin-cast tabletop dice and candles',
       accent: 'gold'
     },
     {
-      period: '2019 – 2020 • Oregon State University',
-      text: 'Chair of Robotics Graduate Student Association (2019–2020)',
-      accent: 'teal'
-    },
-    {
-      period: '2015 – 2019',
-      text: 'LEGO Robotics Camps, CIS FLL Team Mentor (2015 – 2019) – Mentor, Judge educator for various LEGO robotics competitions and camps',
+      period: 'February 2020',
+      text: 'Featured guest on the Inspiration Dissemination research podcast discussing soft robotics',
       accent: 'blue'
     },
     {
-      period: 'Collective Arts',
-      text: 'Artist in collective art gallery, Black Carbon',
+      period: '2019 – 2022 • Oregon State University',
+      text: 'Graduate peer educator on 3D printing techniques and design considerations for 3D fabrication',
+      accent: 'teal'
+    },
+    {
+      period: '2019 – 2020 • Oregon State University',
+      text: 'Chair of the Robotics Graduate Student Association, organizing graduate student activities',
+      accent: 'blue'
+    },
+    {
+      period: '2014 – 2019 • Missouri & Oregon',
+      text: 'LEGO Robotics Weekend Camps, Columbia Independent School FLL Team Mentor, Head Programming & Performance Judge (Mizzou), and Research Judge (OSU)',
       accent: 'gold'
+    },
+    {
+      period: 'Corvallis, OR • Collective Arts',
+      text: 'Member of Seminarium (art & science demonstrations) and featured artist in Black Carbon, a collective art gallery about controlled forest burns',
+      accent: 'teal'
+    },
+    {
+      period: 'Oregon State University',
+      text: 'Actor and script writer for Tales from the Basement, a YouTube series through Orange Media Group',
+      accent: 'blue'
     }
   ]
 };
