@@ -26,7 +26,7 @@ window.SITE_DATA.experience = {
 
   featuredRole: {
     id: 'fleet-robotics',
-    company: 'Fleet Robotics',
+    company: 'Fleet Robotics (Gobo Robotics)',
     role: 'Principle Research and Development Engineer (Previously Senior Robotics and Magnetics Analytical Engineer)',
     dates: 'March 2024 – October 2026',
     location: 'Somerville, MA',
