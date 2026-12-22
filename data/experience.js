@@ -46,7 +46,7 @@ window.SITE_DATA.experience = {
     executiveSummary: [
       'Performed extensive FEA using COMSOL Multi-Physics simulations (AC/DC, coupled thermal/mechanical) and LTSpice/SciPy to deliver predictive solutions for autonomous amphibious robotics performing ship hull inspections',
       'Architected system-level mechanical and electromagnetic designs—including custom fasteners, injection-molded and overmolded/sealed hardware, rubber-to-metal bonded parts, flex PCBs, cables, and connectors—transitioning concepts through <strong>EVT/DVT/PVT</strong> validation phases',
-      'Team lead for the design and simulation of custom magnetic robotic hardware—improving adhesion performance by <strong>61% within the first month</strong> and evolving the architecture to achieve over <strong>400% improvement</strong> with next-generation hardware',
+      'Team lead for the design and simulation of custom, low-power, waterproof, switchable, high-friction magnetic robotic hardware—improving adhesion performance by <strong>61% within the first month</strong> and evolving the architecture to achieve over <strong>400% improvement</strong> and total magnetic pull strength exceeding <strong>24 kN</strong>',
       'Scaled custom actuator and magnetics manufacturing pipeline from prototype to in-house production of <strong>>200 units</strong>, instituting tight quality control, cost-reduction revisions, reliability forecasting, and lifecycle assessment',
       'Developed a fully parameterized physics-based simulation environment (Python, MuJoCo, Unity) integrated with <strong>Bayesian optimization, reinforcement learning, and design-space exploration</strong> to de-risk software development, optimize multi-motor gaits, and bridge sim-to-real performance',
       'Led hardware-in-the-loop (HIL) testing infrastructure (CNC-machined, pneumatic, and sensor-integrated rigs) to benchmark model predictions against empirical data and close the simulation–hardware feedback loop',
@@ -323,9 +323,9 @@ window.SITE_DATA.experience = {
       accent: 'blue',
       defaultOpen: true,
       bullets: [
-        'Wrote MATLAB code to process and analyze human gait motion data from a lower-leg assistive robot, integrating EMG data from four muscles with ankle and knee joint angles to model gait cycles',
-        'Analyzed how targeting specific muscle groups with the robotic device influenced locomotion, providing insights into human-robot interaction and biomechanical assistance',
-        'Presented at the Amgen Symposium, networked across Amgen sites, and toured main-campus Amgen facilities'
+        'Wrote MATLAB signal-processing pipelines for Mobile Anklebot overground (200 m track) and treadmill trials, integrating Butterworth-filtered ankle/knee kinematics (inversion/eversion, dorsiflexion/plantarflexion) with rectified EMG data (200 ms running average, heel-strike segmented) from four muscles',
+        'Analyzed how stiffness changes and targeting specific muscle groups with the lower-leg assistive robot influenced locomotion and gait cycles, presenting "Effects of Stiffness Changes on Ankle Kinematics and Muscle Activity" at the MIT Amgen Symposium',
+        'Networked across Amgen sites and toured main-campus Amgen facilities'
       ]
     },
     {

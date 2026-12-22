@@ -11,7 +11,7 @@ window.SITE_DATA.publications = [
   {
     year: '2022',
     type: 'journal',
-    venue: 'Frontiers in Materials (December 1st, 2022) — First-Author Journal Paper (Filed Patent)',
+    venue: 'Frontiers in Materials (December 1st, 2022) — First-Author Journal Paper (Patented)',
     title: 'A Low-Power Magnetorheological Fluid Clutch Utilizing Electropermanent Magnet Arrays',
     accent: 'teal'
   },
@@ -67,8 +67,8 @@ window.SITE_DATA.publications = [
   {
     year: '2016',
     type: 'talk',
-    venue: 'MIT Amgen Scholars Presentation in Cambridge, MA (Summer 2016)',
-    description: 'Presented on exoskeleton gait perturbations',
+    venue: 'MIT Amgen Scholars Conference Presentation in Cambridge, MA (August 2016) — Mobile Anklebot overground & treadmill gait perturbation trials',
+    title: 'Effects of Stiffness Changes on Ankle Kinematics and Muscle Activity',
     accent: 'blue'
   },
   {

@@ -94,6 +94,11 @@ window.SITE_DATA.making = {
       accent: 'gold'
     },
     {
+      period: 'Ongoing • Studio & Shop Craft',
+      text: 'Multidisciplinary hobby manufacturing and sculpture spanning woodworking, blacksmithing, metal casting, ceramics, laser cutting, CNC, silicone mold design, and resin casting',
+      accent: 'gold'
+    },
+    {
       period: '2021 – 2023',
       text: 'Independent artisan and small-business owner crafting custom hand-made resin-cast tabletop dice and candles',
       accent: 'gold'
