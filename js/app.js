@@ -260,6 +260,17 @@
       });
     });
 
+    if (data.experience.currentRole) {
+      const cr = data.experience.currentRole;
+      entries.push({
+        category: `${cr.company} • Current Role`,
+        title: `${cr.role} — ${cr.company} (${cr.dates})`,
+        snippet: `${cr.overview} ${(cr.highlights || []).join(' ')}`,
+        tab: 'experience',
+        elementId: 'eccentric-card-top'
+      });
+    }
+
     data.experience.featuredRole.executiveSummary.forEach((bullet) => {
       const clean = bullet.replace(/<[^>]*>/g, '');
       entries.push({

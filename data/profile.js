@@ -11,9 +11,9 @@ window.SITE_DATA.profile = {
   name: 'Nicholas P. Bira',
   credentials: 'PhD',
   fullTitle: 'Nicholas P. Bira, PhD',
-  role: 'Principle Research and Development Engineer',
-  tagline: 'Entrepreneurial PhD Roboticist • Hardware Systems, Magnetics & Simulation',
-  location: 'Somerville, MA',
+  role: 'Founding Multiphysics Digital Twin & Computational Mechanics Lead',
+  tagline: 'Entrepreneurial PhD Roboticist • Multiphysics Digital Twins, Hardware Systems & Simulation',
+  location: 'New York City, NY',
   eyebrow: 'Summary & Biography',
   photo: {
     url: 'https://i.postimg.cc/wx4ppTtt/NYC-Photo-3.jpg',

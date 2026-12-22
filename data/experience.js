@@ -10,11 +10,25 @@
 window.SITE_DATA = window.SITE_DATA || {};
 
 window.SITE_DATA.experience = {
+  currentRole: {
+    id: 'eccentric-machines',
+    company: 'Eccentric Machines',
+    role: 'Founding Multiphysics Digital Twin & Computational Mechanics Lead',
+    dates: 'November 2026 – Present',
+    location: 'Brooklyn, NY',
+    overview: 'Founding lead building Sentor’s parameterized, executable multiphysics digital twin—connecting simulation, control development, experimental validation, and design optimization in a rapid, collaborative engineering process.',
+    highlights: [
+      'Architecting and building Sentor’s parameterized, executable multiphysics digital twin from the ground up',
+      'Connecting physics-based simulation, control development, experimental validation, and design optimization into a unified, rapid engineering loop',
+      'Applying computational mechanics, applied physics, and hands-on hardware engineering to guide system architecture and accelerate hardware–software co-design'
+    ]
+  },
+
   featuredRole: {
     id: 'fleet-robotics',
     company: 'Fleet Robotics',
     role: 'Principle Research and Development Engineer (Previously Senior Robotics and Magnetics Analytical Engineer)',
-    dates: 'March 2024 – Present',
+    dates: 'March 2024 – October 2026',
     location: 'Somerville, MA',
     overview: 'Multidisciplinary robotics R&D spanning electromagnetic adhesion, robot simulation and kinematics, mechanical testing, materials engineering, intellectual property, laboratory infrastructure, EHS compliance, prototyping, and technical team development.',
     pillars: [

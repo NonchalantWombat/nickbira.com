@@ -257,11 +257,41 @@
   /* VIEW 2: WORK EXPERIENCE                                                   */
   /* ========================================================================= */
   function renderExperience() {
-    const { featuredRole, priorRoles } = window.SITE_DATA.experience;
+    const { currentRole, featuredRole, priorRoles } = window.SITE_DATA.experience;
     const container = document.getElementById('view-experience');
     if (!container) return;
 
     const totalDeliverables = featuredRole.domains.reduce((sum, d) => sum + d.items.length, 0);
+
+    const currentRoleHtml = currentRole
+      ? `
+          <!-- CURRENT ROLE: ECCENTRIC MACHINES -->
+          <section id="eccentric-card-top" class="cv-card rounded-3xl p-6 sm:p-8 border border-teal-400/25">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[var(--line)]">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-teal text-xs font-mono uppercase tracking-wider">
+                  <span class="eyebrow-dot"></span>
+                  <span>${escapeHtml(currentRole.dates)} • ${escapeHtml(currentRole.location)}</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mt-3">${escapeHtml(currentRole.company)}</h2>
+                <p class="text-base sm:text-lg font-semibold text-[var(--accent)] mt-0.5">
+                  ${escapeHtml(currentRole.role)}
+                </p>
+              </div>
+              <span class="font-mono text-xs px-3 py-1.5 rounded-xl badge-teal">Current Role</span>
+            </div>
+
+            <p class="mt-5 text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+              ${escapeHtml(currentRole.overview)}
+            </p>
+
+            <div class="sub-panel rounded-2xl p-5 mt-5">
+              <ul class="fleet-list text-sm space-y-1.5">
+                ${currentRole.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+              </ul>
+            </div>
+          </section>`
+      : '';
 
     const railPriorRolesHtml = priorRoles
       .map((role) => {
@@ -369,18 +399,23 @@
 
             <div class="space-y-1">
               <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)] px-1.5 mb-1">Current Role</div>
-              <button type="button" class="rail-link font-semibold text-[var(--text)]" data-scroll-id="fleet-card-top">
+              ${
+                currentRole
+                  ? `<button type="button" class="rail-link font-semibold text-[var(--text)]" data-scroll-id="eccentric-card-top">
                 <span class="w-2 h-2 rounded-full bg-[var(--accent)] shrink-0"></span>
-                <span class="truncate">Fleet Robotics</span>
-              </button>
+                <span class="truncate">${escapeHtml(currentRole.company)}</span>
+              </button>`
+                  : ''
+              }
             </div>
 
             <div class="pt-2 border-t border-[var(--line)]">
-              <button type="button" class="rail-link font-semibold text-[var(--text)] mb-1" data-scroll-id="prior-roles-section">
-                <span class="w-2 h-2 rounded-full bg-[var(--accent-2)] shrink-0"></span>
-                <span>Prior Roles (${priorRoles.length})</span>
-              </button>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)] px-1.5 mb-1">Prior Roles (${priorRoles.length + 1})</div>
               <div class="space-y-0.5 max-h-[55vh] overflow-y-auto pr-1">
+                <button type="button" class="rail-link flex-col !items-start !gap-0.5 py-1.5" data-scroll-id="fleet-card-top">
+                  <span class="text-[11px] font-semibold text-[var(--text)] leading-tight line-clamp-1 w-full">${escapeHtml(featuredRole.company)}</span>
+                  <span class="font-mono text-[10px] text-[var(--muted)] leading-tight line-clamp-1 w-full">Principle R&amp;D Engineer • ${escapeHtml(featuredRole.dates)}</span>
+                </button>
                 ${railPriorRolesHtml}
               </div>
             </div>
@@ -399,12 +434,13 @@
             />
           </div>
 
-          <!-- PRIMARY ROLE: FLEET ROBOTICS -->
+          ${currentRoleHtml}
+
+          <!-- PREVIOUS FEATURED ROLE: FLEET ROBOTICS -->
           <section id="fleet-card-top" class="cv-card rounded-3xl p-6 sm:p-8">
             <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-[var(--line)]">
               <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-teal text-xs font-mono uppercase tracking-wider">
-                  <span class="eyebrow-dot"></span>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-blue text-xs font-mono uppercase tracking-wider">
                   <span>${escapeHtml(featuredRole.dates)} • ${escapeHtml(featuredRole.location)}</span>
                 </div>
                 <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mt-3">${escapeHtml(featuredRole.company)}</h2>
