@@ -29,16 +29,16 @@ window.SITE_DATA.profile = {
   },
   highlights: [
     {
-      value: '3.5+',
-      label: 'Years of Experience',
-      detail: 'Robotics R&D, hardware systems, magnetics & product leadership',
+      value: '3.5+ yrs',
+      label: 'Robotics Industry Experience',
+      detail: 'Hardware systems, magnetics, simulation & product leadership',
       targetTab: 'experience',
       accent: 'teal'
     },
     {
-      value: 'PhD',
-      label: 'Robotics (OSU)',
-      detail: 'Post-Doc at Harvard • BS Biological Eng. (3.97, Summa Cum Laude)',
+      value: 'PhD & Postdoc',
+      label: '9+ Years of Academic Research Experience',
+      detail: 'OSU PhD & MS • Harvard Post-Doc • Mizzou BS (3.97, Summa Cum Laude)',
       targetTab: 'overview',
       scrollTarget: 'section-education',
       accent: 'blue'
