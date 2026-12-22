@@ -74,6 +74,11 @@ window.SITE_DATA.making = {
   },
   volunteering: [
     {
+      period: 'SPARK Program • Ragon Institute, Cambridge, MA',
+      text: '3D Printing Educator (with Dr. Sophia Liu, PI) – Developed and taught a 6-week Onshape CAD and 3D-printing curriculum for a dozen high school students, guiding them from foundational modeling (nametags, everyday objects) to designing, 3D-printing, and presenting cryo-storage vial well holders compatible with robotic storage systems and -80 °C freezers for Ragon Institute biologists',
+      accent: 'blue'
+    },
+    {
       period: '2021 – Present • OSU & Harvard',
       text: 'Long-term mentoring, teaching, and advising of underrepresented minority undergraduate and graduate researchers in STEM (8 to date)',
       accent: 'teal'
