@@ -520,7 +520,7 @@
         return `
           <div class="ig-slide-card ${idx === 0 ? '' : 'ig-slide-hidden'}" data-ig-col="${channel.key}">
             <div class="ig-embed-shell">
-              <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="${permalink}" data-instgrm-version="14">
+              <blockquote class="instagram-media" data-instgrm-permalink="${permalink}" data-instgrm-version="14">
                 <div class="p-5 text-left space-y-2">
                   <span class="font-mono text-xs ${accentCls}">${escapeHtml(channel.handle)}</span>
                   <a href="${permalink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold ${accentBadgeClass(channel.accent)} hover:opacity-90 transition">
