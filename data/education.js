@@ -9,7 +9,7 @@ window.SITE_DATA.education = [
   {
     id: 'osu-phd',
     labelType: 'Degree',
-    title: 'PhD in Robotics',
+    title: 'PhD & MS in Robotics',
     institution: 'Oregon State University',
     location: 'Corvallis, OR',
     dateLabel: 'Graduation: September 12, 2022',
@@ -19,9 +19,9 @@ window.SITE_DATA.education = [
     alt: 'Oregon State University PhD',
     details: [
       { label: 'Institution', value: 'Oregon State University, Corvallis, OR' },
-      { label: 'Graduation', value: 'September 12, 2022' },
-      { label: 'Final GPA', value: '3.84', highlight: true },
-      { label: 'Thesis', value: 'Robotic Actuation and Control with Programmable, Field-Activated Material Systems', bold: true }
+      { label: 'PhD', value: 'September 12, 2022 (GPA: 3.84)', highlight: true },
+      { label: 'PhD Thesis', value: 'Robotic Actuation and Control with Programmable, Field-Activated Material Systems', bold: true },
+      { label: 'MS', value: 'March 12, 2019 — Electrorheological Fluid Valves and their Role in Soft Robotics' }
     ]
   },
   {

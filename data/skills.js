@@ -10,8 +10,8 @@ window.SITE_DATA.skills = [
     code: '01',
     title: 'CAD, Additive Manufacturing & FEA Simulation',
     accent: 'teal',
-    description: '11+ years of mechanical, actuator, and electromagnetic design involving CAD (SolidWorks, Fusion 360, Onshape, Siemens NX, Blender, Maya, SketchUp), GD&T / tolerance stack-ups, part/assembly FEA (COMSOL, Ansys Maxwell, MATLAB/Simulink), and multi-platform additive manufacturing (SLS, SLA, MSLA, DLP, PolyJet, FDM — Formlabs, Stratasys Objet, Prusa, Bambu, Elegoo Mars/Saturn, MakerBot, Monoprice, TAZ).',
-    tags: ['COMSOL', 'Ansys Maxwell', 'SolidWorks', 'Fusion 360', 'Onshape', 'Siemens NX', 'Blender', 'GD&T', 'PolyJet/SLS/SLA/MSLA/FDM', 'Formlabs', 'Prusa', 'Bambu', 'FEA']
+    description: '11+ years of mechanical, actuator, and electromagnetic design involving CAD (SolidWorks, Fusion 360, Onshape, Siemens NX, AutoCAD, Blender, Maya, SketchUp, MeshMixer), GD&T / tolerance stack-ups, part/assembly FEA (COMSOL, Ansys Maxwell, MATLAB/Simulink), slicing (Cura, Slic3r), and multi-platform additive manufacturing (SLS, SLA, MSLA, DLP, PolyJet, FDM — Formlabs, Stratasys Objet, Prusa, Bambu, Elegoo Mars/Saturn, MakerBot, Monoprice, TAZ).',
+    tags: ['COMSOL', 'Ansys Maxwell', 'SolidWorks', 'Fusion 360', 'Onshape', 'Siemens NX', 'AutoCAD', 'Blender', 'MeshMixer', 'Cura / Slic3r', 'GD&T', 'PolyJet/SLS/SLA/MSLA/FDM', 'FEA']
   },
   {
     code: '02',

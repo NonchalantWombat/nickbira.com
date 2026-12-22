@@ -298,7 +298,7 @@ window.SITE_DATA.experience = {
       accent: 'blue',
       defaultOpen: true,
       bullets: [
-        'Developed wearable devices—including wearable sensors and haptics for VR—combining ultrasound transducers, EMG, virtual reality, compliant materials, 3D printing, and Unreal Engine'
+        'Developed wearable devices—including wearable sensors, haptics, and biomechanics integrations for VR—combining ultrasound transducers, EMG, virtual reality, compliant materials, 3D printing, and Unreal Engine'
       ]
     },
     {
@@ -336,7 +336,10 @@ window.SITE_DATA.experience = {
       category: 'Research & Teaching',
       accent: 'gold',
       defaultOpen: true,
-      summary: 'Taught undergraduate coursework on 3D printer technologies, 3D modeling, and printing methods, providing hands-on learning opportunities in additive manufacturing'
+      bullets: [
+        'Taught undergraduate coursework and held office hours on 3D printer technologies, 3D modeling, and additive manufacturing strategies',
+        'Assisted a research initiative designing 3D-printed educational kits for early education and optimizing a makerspace layout for creative output'
+      ]
     },
     {
       id: 'prior-role-3dclub',
@@ -347,9 +350,10 @@ window.SITE_DATA.experience = {
       accent: 'teal',
       defaultOpen: true,
       bullets: [
-        'Planned and supervised three flagship projects: a tactile 3D campus map for blind and visually impaired students, a series of 3D-printed prosthetic tools with a universal multi-function interface, and an extra-large (1 cubic meter build volume) FDM 3D printer',
-        'Designed and assembled 3D-printed assistive devices (prosthetics, replacement limbs, and tools) for adults, children, and animals in the local community',
-        'Fundraised and led Print Anything at MU (2016), a student-run campus library 3D-printing service for students and faculty, hiring and overseeing 5 student staff over one year'
+        'Secured ~$14,000 from the Interdisciplinary Innovations Fund (IIF) for Make Mizzou to 3D-model campus buildings and print tactile braille/text campus maps for blind and visually impaired students',
+        'Secured ~$12,000 from the IIF to launch Print Anything @ Mizzou (2016), a student-run campus library 3D-printing service for students and faculty, serving as Project Manager and hiring/overseeing 5 student staff',
+        'Designed and assembled 3D-printed assistive devices (prosthetics with universal multi-function interfaces, replacement limbs, and tools) for adults, children, and animals in the local community',
+        'Designed and constructed an extra-large (1 cubic meter build volume) FDM 3D printer for club projects'
       ]
     },
     {

@@ -99,8 +99,8 @@ window.SITE_DATA.making = {
       accent: 'gold'
     },
     {
-      period: 'February 2020',
-      text: 'Featured guest on the Inspiration Dissemination research podcast discussing soft robotics',
+      period: 'February 2020 • KBVR',
+      text: 'Featured guest on the Inspiration Dissemination research podcast & KBVR radio interview discussing soft robotics',
       accent: 'blue'
     },
     {
@@ -124,8 +124,8 @@ window.SITE_DATA.making = {
       accent: 'teal'
     },
     {
-      period: 'Oregon State University',
-      text: 'Actor and script writer for Tales from the Basement, a YouTube series through Orange Media Group',
+      period: 'Oregon State University • KBVR',
+      text: 'Actor and script writer for Tales from the Basement, a KBVR D&D YouTube series through Orange Media Group',
       accent: 'blue'
     }
   ]

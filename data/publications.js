@@ -181,6 +181,16 @@ window.SITE_DATA.awards = [
     accent: 'gold'
   },
   {
+    date: '2016',
+    text: 'Interdisciplinary Innovations Fund (IIF) Grant (~$14,000) – Make Mizzou tactile 3D-printed braille campus map initiative',
+    accent: 'teal'
+  },
+  {
+    date: '2016',
+    text: 'Interdisciplinary Innovations Fund (IIF) Grant (~$12,000) – Print Anything @ Mizzou student-staffed campus 3D-printing service (Project Manager)',
+    accent: 'blue'
+  },
+  {
     date: '2015',
     text: 'Hughes Research Fellowship Recipient – University of Missouri (2015)',
     accent: 'teal'
@@ -194,5 +204,10 @@ window.SITE_DATA.awards = [
     date: '2014',
     text: 'Mathematics in the Life Sciences Fellowship Recipient – University of Missouri (2014)',
     accent: 'gold'
+  },
+  {
+    date: '2013 – 2017',
+    text: 'University of Missouri Merit Scholarships – Curators Scholar Award, Lincoln County Alumni Scholarship, R. H. Jesse Scholarship, College of Engineering Memorial Scholarship & Freshman Honors College Award',
+    accent: 'teal'
   }
 ];
