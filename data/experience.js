@@ -16,9 +16,9 @@ window.SITE_DATA.experience = {
     role: 'Founding Multiphysics Digital Twin & Computational Mechanics Lead',
     dates: 'November 2026 – Present',
     location: 'Brooklyn, NY',
-    overview: 'Founding lead building Sentor’s parameterized, executable multiphysics digital twin—connecting simulation, control development, experimental validation, and design optimization in a rapid, collaborative engineering process.',
+    overview: 'Founding lead building parameterized, executable multiphysics digital twins for next-generation robotic systems—connecting simulation, control development, experimental validation, and design optimization in a rapid, collaborative engineering process.',
     highlights: [
-      'Architecting and building Sentor’s parameterized, executable multiphysics digital twin from the ground up',
+      'Architecting and building parameterized, executable multiphysics digital twins from the ground up',
       'Connecting physics-based simulation, control development, experimental validation, and design optimization into a unified, rapid engineering loop',
       'Applying computational mechanics, applied physics, and hands-on hardware engineering to guide system architecture and accelerate hardware–software co-design'
     ]
