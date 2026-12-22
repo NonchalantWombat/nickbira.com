@@ -29,9 +29,9 @@ window.SITE_DATA.profile = {
   },
   highlights: [
     {
-      value: '400%+',
-      label: 'Adhesion Gain',
-      detail: 'Custom EPM hardware performance improvement at Fleet Robotics',
+      value: '3.5+',
+      label: 'Years of Experience',
+      detail: 'Robotics R&D, hardware systems, magnetics & product leadership',
       targetTab: 'experience',
       accent: 'teal'
     },
